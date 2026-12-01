@@ -1,0 +1,28 @@
+@startuml dseq-cmp-ciclos-encerrar
+!include _estilo-componentes.iuml
+title DSeq entre componentes: encerrar ciclo e consolidar (UC-02, UC-04)
+autonumber
+participant "RotinaDosCiclos\n<<@Scheduled>>" as RC
+participant "CicloService" as CS
+participant "CicloRepository" as CR
+participant "ApplicationEventPublisher" as EV
+participant "AuditoriaService\n(compartilhado)" as AU
+participant "ConsolidacaoService\n(resultados)" as CO
+
+RC -> CS : paraEncerrar()
+CS -> CR : findBySituacaoAndDataEncerramentoBefore(ABERTO, hoje)
+CR --> CS : ciclos vencidos
+CS --> RC : List<Long> ids
+loop para cada ciclo vencido
+  RC -> CS : encerrar(id, false)
+  CS -> CS : ciclo.encerrar()
+  CS -> EV : publishEvent(EventoAuditoria CICLO_ENCERRADO)
+  EV -> AU : registrar(evento)
+  CS -> EV : publishEvent(CicloEncerradoEvento(id))
+  EV -> CO : aoEncerrar(evento)
+  CO -> CO : consolidarResultados(id)
+  CO -> EV : publishEvent(RESULTADO_CONSOLIDADO)
+  EV -> AU : registrar(evento)
+end
+note over RC : O RH também encerra antes da data:\nPOST /ciclos/{id}/encerrar-agora\n→ CicloService.encerrar(id, true).
+@enduml
