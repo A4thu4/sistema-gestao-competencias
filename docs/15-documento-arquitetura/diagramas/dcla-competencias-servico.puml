@@ -1,0 +1,126 @@
+@startuml dcla-competencias-servico
+!include _estilo-componentes.iuml
+title DCla do pacote competencias: serviços e web
+hide empty members
+
+package "web" {
+  class CompetenciasController <<Controller>> {
+    + catalogo(busca, model) : String
+    + nova(model) : String
+    + cadastrar(form, model, ra) : String
+    + editar(id, model) : String
+    + alterar(id, form, model, ra) : String
+    + confirmarDesativacao(id, model) : String
+    + desativar(id, confirmado, ra) : String
+    + reativar(id, ra) : String
+  }
+  class QuestionariosController <<Controller>> {
+    + inicio() : String
+    + lista(model) : String
+    + novo(model) : String
+    + criarEmBranco(nome, cargoId, escalaMax, model, ra) : String
+    + usarModelo(modeloId, ra) : String
+    + copiar(origemId, ra) : String
+    + duplicar(id, ra) : String
+    + editor(id, model) : String
+    + salvar(id, form, acao, ra) : String
+    + previa(id, como : TipoAvaliador, model) : String
+    + publicar(id, ra) : String
+    + manterRascunho(id, ra) : String
+  }
+  class CompetenciaForm
+  class QuestionarioForm
+  class PerguntaForm
+}
+package "servico" {
+  class CompetenciaService <<Service>> {
+    + competenciasAtivas() : List<CompetenciaResumo>
+    + competenciasPorIds(ids) : Map<Long, CompetenciaResumo>
+    + buscar(id) : CompetenciaResumo
+    + catalogo(busca) : List<CompetenciaResumo>
+    + totalNoCatalogo() : long
+    + usoPorCompetencia() : Map<Long, Long>
+    + cadastrar(dados : DadosCompetencia) : Long
+    + alterar(id, dados : DadosCompetencia)
+    + questionariosPublicadosQueUsam(competenciaId) : List<String>
+    + desativar(id)
+    + reativar(id)
+    + padraoDoCargo(cargoId) : Set<Long>
+    + padroesPorCargo() : Map<Long, List<Long>>
+    + definirPadraoDoCargo(cargoId, competenciaIds)
+  }
+  class QuestionarioService <<Service>> {
+    + publicadosDoCargo(cargoId) : List<QuestionarioResumo>
+    + publicados() : List<QuestionarioResumo>
+    + resumo(id) : QuestionarioResumo
+    + detalhar(questionarioId) : QuestionarioCompleto
+    + detalharPara(questionarioId, tipo : TipoAvaliador) : QuestionarioCompleto
+    + temPerguntasPara(questionarioId, tipo) : boolean
+    + listar() : List<QuestionarioNaLista>
+    + modelos() : List<QuestionarioCompleto>
+    + anteriores() : List<QuestionarioResumo>
+    + contarPublicados() : long
+    + contarRascunhos() : long
+    + uso(questionarioId) : UsoQuestionario
+    + criarEmBranco(nome, cargoId, escalaMax) : Long
+    + criarDeModelo(modeloId) : Long
+    + duplicar(questionarioId) : Long
+    + salvar(questionarioId, dados : DadosQuestionario)
+    + incluirCompetencia(questionarioId, competenciaId)
+    + pendencias(questionarioId) : List<String>
+    + publicar(questionarioId) : List<String>
+  }
+  interface ConsultaUsoQuestionario {
+    + possuiRespostas(questionarioId) : boolean
+    + ciclosQueUsam(questionarioId) : List<String>
+  }
+  class PainelCompetencias <<Component>> {
+    + cartoes(usuario) : List<CartaoPainel>
+  }
+  enum TipoAvaliador {
+    CHEFE
+    AUTO
+    PAR
+    SUBORDINADO
+    EXTERNO
+    + rotulo() : String
+  }
+  class QuestionarioCompleto <<record>> {
+    id, nome, cargoId, escalaMax, situacao, modelo,
+    origemId, niveis, competencias
+    + perguntas() : List<PerguntaResumo>
+    + publicado() : boolean
+  }
+  class PerguntaResumo <<record>> {
+    id, competenciaId, texto, tipo, obrigatoria,
+    avaliadores, ordem
+    + seAplicaA(tipoAvaliador) : boolean
+  }
+  class UsoQuestionario <<record>> {
+    possuiRespostas, ciclos
+    + bloqueado() : boolean
+    + motivo() : String
+  }
+  class CompetenciaDuplicadaException <<RegraDeNegocioException>>
+}
+note bottom of CompetenciaDuplicadaException
+  Demais records de leitura e entrada: CompetenciaResumo,
+  CompetenciaDoQuestionario, QuestionarioResumo, QuestionarioNaLista,
+  NivelResumo, DadosCompetencia, DadosQuestionario, DadosPergunta,
+  SecaoEditor. DadosExemploCompetencias (carga de exemplo) omitida.
+end note
+CompetenciasController --> CompetenciaService
+QuestionariosController --> QuestionarioService
+QuestionariosController --> CompetenciaService
+QuestionarioService --> CompetenciaService
+QuestionarioService --> "*" ConsultaUsoQuestionario
+QuestionarioService ..> QuestionarioCompleto
+QuestionarioService ..> UsoQuestionario
+QuestionarioCompleto ..> PerguntaResumo
+PerguntaResumo ..> TipoAvaliador
+PainelCompetencias --> QuestionarioService
+CompetenciaService ..> CompetenciaDuplicadaException
+QuestionarioForm *-- "*" PerguntaForm
+QuestionariosController ..> QuestionarioForm
+CompetenciasController ..> CompetenciaForm
+@enduml

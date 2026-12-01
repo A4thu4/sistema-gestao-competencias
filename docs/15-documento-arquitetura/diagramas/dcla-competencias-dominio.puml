@@ -1,0 +1,111 @@
+@startuml dcla-competencias-dominio
+!include _estilo-componentes.iuml
+title DCla do pacote competencias: domínio e repositórios
+hide empty members
+
+package "dominio" {
+  class Competencia <<Entity>> {
+    - id : Long
+    - nome : String
+    - descricao : String
+    - tipo : TipoCompetencia
+    - ativa : boolean
+    + alterar(nome, descricao, tipo)
+    + desativar()
+    + reativar()
+  }
+  class Questionario <<Entity>> {
+    - id : Long
+    - nome : String
+    - cargoId : Long
+    - escalaMax : short
+    - situacao : SituacaoQuestionario
+    - modelo : boolean
+    - origemId : Long
+    - criadoEm : OffsetDateTime
+    - publicadoEm : OffsetDateTime
+    + copiar(novoNome) : Questionario
+    + alterarDados(nome, cargoId)
+    + definirCompetencias(competenciaIds)
+    + incluirCompetencia(competenciaId)
+    + definirEscala(maximo, descricoes)
+    + novaPergunta(competenciaId) : Pergunta
+    + pergunta(perguntaId) : Optional<Pergunta>
+    + manterSomente(manter)
+    + pendencias(competencia) : List<String>
+    + publicar()
+    + voltarARascunho()
+    + competenciaIds() : List<Long>
+    + perguntasDa(competenciaId) : List<Pergunta>
+  }
+  class Pergunta <<Entity>> {
+    - id : Long
+    - competenciaId : Long
+    - texto : String
+    - tipo : TipoPergunta
+    - obrigatoria : boolean
+    - ordem : short
+    - paraChefe : boolean
+    - paraAuto : boolean
+    - paraPar : boolean
+    - paraSubordinado : boolean
+    - paraExterno : boolean
+    + definir(competenciaId, texto, tipo, obrigatoria,\n  ordem, chefe, auto, par, subordinado, externo)
+    + seAplicaAAlguem() : boolean
+  }
+  class NivelEscala <<Entity>> {
+    - id : Long
+    - valor : short
+    - descricao : String
+  }
+  class CompetenciaNoQuestionario <<Embeddable>> {
+    - competenciaId : Long
+    - ordem : short
+  }
+  class CargoCompetencia <<Entity>> {
+    - cargoId : Long
+    - competenciaId : Long
+  }
+  enum TipoCompetencia {
+    TECNICA
+    COMPORTAMENTAL
+  }
+  enum SituacaoQuestionario {
+    RASCUNHO
+    PUBLICADO
+  }
+  enum TipoPergunta {
+    ESCALA
+    ABERTA
+  }
+}
+package "repositorio" {
+  interface CompetenciaRepository <<JpaRepository>> {
+    + findAllByOrderByNome() : List<Competencia>
+    + findByAtivaTrueOrderByNome() : List<Competencia>
+  }
+  interface QuestionarioRepository <<JpaRepository>> {
+    + findByModeloFalseOrderByNome()
+    + findByModeloTrueOrderByNome()
+    + findByModeloFalseAndSituacaoOrderByNome(situacao)
+    + findByModeloFalseAndSituacaoAndCargoIdOrderByNome(situacao, cargoId)
+    + countByModeloFalseAndSituacao(situacao) : long
+    + usandoCompetencia(competenciaId, situacao)
+  }
+  interface CargoCompetenciaRepository <<JpaRepository>> {
+    + findByCargoId(cargoId) : List<CargoCompetencia>
+  }
+}
+Questionario "1" *-- "*" Pergunta : perguntas
+Questionario "1" *-- "*" NivelEscala : niveis
+Questionario "1" *-- "*" CompetenciaNoQuestionario : competencias
+Questionario --> SituacaoQuestionario
+Pergunta --> TipoPergunta
+Competencia --> TipoCompetencia
+CompetenciaNoQuestionario ..> Competencia : competenciaId
+Pergunta ..> Competencia : competenciaId
+CargoCompetencia ..> Competencia : competenciaId
+CompetenciaRepository ..> Competencia
+QuestionarioRepository ..> Questionario
+CargoCompetenciaRepository ..> CargoCompetencia
+@enduml

@@ -1,0 +1,57 @@
+@startuml dcmp-competencias
+!include _estilo-componentes.iuml
+title DCmp do pacote competencias
+
+actor "RH" as rh
+package "competencias" {
+  package "web" {
+    component "CompetenciasController\n/competencias/catalogo" as CC
+    component "QuestionariosController\n/competencias/questionarios" as QC
+  }
+  package "servico" {
+    component "CompetenciaService" as CS
+    component "QuestionarioService" as QS
+    component "PainelCompetencias" as PCo
+  }
+  package "repositorio" {
+    component "CompetenciaRepository" as CR
+    component "CargoCompetenciaRepository" as CCR
+    component "QuestionarioRepository" as QR
+  }
+  interface "CompetenciaService\n(catálogo)" as ICS
+  interface "QuestionarioService\n(questionário publicado)" as IQS
+  interface "ConsultaUsoQuestionario" as CUQ
+}
+interface "ContribuicaoPainel\n(identidade)" as CP
+interface "UsuarioService\n(identidade)" as IUS
+interface "ApplicationEventPublisher\n(EventoAuditoria)" as EV
+component "UsoQuestionarioEmCiclos\n(ciclos)" as UQC
+component "UsoQuestionarioEmRespostas\n(avaliacoes)" as UQR
+component "ciclos, avaliacoes, resultados" as CONS
+database "PostgreSQL\n(competencia, cargo_competencia,\nquestionario, pergunta, nivel_escala,\nquestionario_competencia)" as DB
+
+rh --> CC : HTTPS
+rh --> QC : HTTPS
+CC --> CS
+QC --> QS
+QC --> CS
+QS --> CS : padrão do cargo
+CS -up- ICS
+QS -up- IQS
+CONS ..> IQS : usa
+CONS ..> ICS : usa
+QS ..> CUQ : uso(questionarioId)
+UQC -up- CUQ
+UQR -up- CUQ
+PCo -- CP
+QS ..> IUS : cargo(id)
+CS ..> EV
+QS ..> EV
+CS --> CR
+CS --> CCR
+QS --> QR
+QS --> CR
+CR --> DB
+CCR --> DB
+QR --> DB
+@enduml
