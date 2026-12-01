@@ -1,0 +1,122 @@
+@startuml dcla-identidade
+!include _estilo-componentes.iuml
+title DCla do pacote identidade
+hide empty members
+
+package "dominio" {
+  class Usuario <<Entity>> {
+    - id : Long
+    - nome : String
+    - email : String
+    - senhaHash : String
+    - perfil : Perfil
+    - area : String
+    - ativo : boolean
+    - criadoEm : OffsetDateTime
+    + corrigirNome(nome : String)
+    + anonimizar()
+    + getGestorId() : Long
+    + getIniciais() : String
+  }
+  class Cargo <<Entity>> {
+    - id : Long
+    - nome : String
+  }
+  enum Perfil {
+    RH
+    GESTOR
+    COLABORADOR
+    + getRotulo() : String
+  }
+}
+package "repositorio" {
+  interface UsuarioRepository <<JpaRepository>> {
+    + findByEmailIgnoreCase(email) : Optional<Usuario>
+    + findByGestor_IdAndAtivoTrueOrderByNome(gestorId) : List<Usuario>
+    + findByAtivoTrueOrderByNome() : List<Usuario>
+    + findByCargoIdAndAtivoTrueOrderByNome(cargoId) : List<Usuario>
+    + findByAreaAndAtivoTrueOrderByNome(area) : List<Usuario>
+    + findByIdInOrderByNome(ids) : List<Usuario>
+  }
+  interface CargoRepository <<JpaRepository>> {
+    + findAllByOrderByNome() : List<Cargo>
+    + findByNome(nome) : Optional<Cargo>
+  }
+}
+package "servico" {
+  class AutenticacaoService <<Service>> {
+    + loadUserByUsername(email : String) : UserDetails
+  }
+  class UsuarioService <<Service>> {
+    + buscar(id : Long) : PessoaResumo
+    + buscarPorEmail(email : String) : PessoaResumo
+    + buscarPorIds(ids) : Map<Long, PessoaResumo>
+    + listarAtivos() : List<PessoaResumo>
+    + listarPorCargo(cargoId : Long) : List<PessoaResumo>
+    + listarPorArea(area : String) : List<PessoaResumo>
+    + listarPorPerfil(perfil : Perfil) : List<PessoaResumo>
+    + areas() : List<String>
+    + equipeDireta(gestorId : Long) : List<PessoaResumo>
+    + ehGestorDireto(gestorId, colaboradorId) : boolean
+    + pares(usuarioId : Long) : List<PessoaResumo>
+    + cargos() : List<CargoResumo>
+    + cargo(id : Long) : CargoResumo
+    + corrigirNome(id : Long, novoNome : String)
+    + anonimizar(id : Long)
+  }
+  class UsuarioAutenticado <<UserDetails>> {
+    - id : Long
+    - nome : String
+    - email : String
+    - perfil : Perfil
+    - cargo : String
+    - ativo : boolean
+    + ehRh() : boolean
+    + ehGestor() : boolean
+    + getAuthorities() : Collection
+  }
+  interface ContribuicaoPainel {
+    + cartoes(usuario : UsuarioAutenticado) : List<CartaoPainel>
+  }
+  class PessoaResumo <<record>> {
+    id, nome, email, perfil, cargoId,
+    cargoNome, gestorId, area, ativo
+  }
+  class CartaoPainel <<record>> {
+    ordem, titulo, destaque, descricao, link, cor
+  }
+  class CargoResumo <<record>> {
+    id, nome
+  }
+}
+package "web" {
+  class SegurancaConfig <<Configuration>> {
+    ~ filtros(http : HttpSecurity) : SecurityFilterChain
+    ~ codificadorDeSenha() : PasswordEncoder
+  }
+  class LoginController <<Controller>> {
+    + login(auth) : String
+  }
+  class InicioController <<Controller>> {
+    + inicio(eu, model) : String
+  }
+  class PessoasController <<Controller>> {
+    + pessoas(model) : String
+  }
+}
+
+Usuario "*" --> "1" Cargo : cargo
+Usuario "*" --> "0..1" Usuario : gestor
+Usuario --> Perfil
+UsuarioRepository ..> Usuario
+CargoRepository ..> Cargo
+AutenticacaoService --> UsuarioRepository
+AutenticacaoService ..> UsuarioAutenticado : cria
+UsuarioService --> UsuarioRepository
+UsuarioService --> CargoRepository
+UsuarioService ..> PessoaResumo
+UsuarioService ..> CargoResumo
+InicioController --> "*" ContribuicaoPainel
+ContribuicaoPainel ..> CartaoPainel
+PessoasController --> UsuarioService
+@enduml
