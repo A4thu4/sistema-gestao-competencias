@@ -16,7 +16,7 @@ O enunciado usa estes registros na avaliação individual (interação com a equ
 | 23/11/2026 | GitHub, PR #76 | Gabriel Araújo Caetano | Protótipo em código com os casos de uso UC-01 a UC-10 | Protótipo aberto para revisão da equipe, um pacote por responsável | [PR #76](https://github.com/A4thu4/sistema-gestao-competencias/pull/76) |
 | 25/11/2026 | Grupo da turma | _PENDENTE: participantes_ | Pedido para mostrar o sistema à docente | Revisão e melhorias do protótipo antes da demonstração | [Comentário na issue #63](https://github.com/A4thu4/sistema-gestao-competencias/issues/63#issuecomment-7169980775); _PENDENTE: captura da mensagem do grupo_ |
 | 25/11/2026 | GitHub, issue #63 | Gabriel Araújo Caetano | Revisão do protótipo, roteiro de demonstração e uso de IA | Cada responsável revisa no PR #76 o pacote da sua issue (#55 a #60) e registra o nome no README do protótipo | [Comentário na issue #63](https://github.com/A4thu4/sistema-gestao-competencias/issues/63#issuecomment-7169980775) |
-| 30/11/2026 | GitHub, pull request da branch `docs/parte-3-redacao` | Gabriel Araújo Caetano | Rascunho completo dos 36 itens para a revisão cruzada | Cada autor revisa e ajusta o próprio item; cada revisor registra a revisão até 02/12 | _PENDENTE: número do pull request_ |
+| 30/11/2026 | GitHub, pull request da branch `docs/parte-3-redacao` | Gabriel Araújo Caetano | Rascunho completo dos 36 itens para a revisão cruzada | Cada autor revisa e ajusta o próprio item; cada revisor registra a revisão até 02/12 | [PR #77](https://github.com/A4thu4/sistema-gestao-competencias/pull/77) |
 | _PENDENTE_ | _Grupo da equipe (Discord ou WhatsApp)_ | _..._ | _Combinados de prazos e divisão do trabalho da Parte III_ | _..._ | _PENDENTE: capturas_ |
 
 Fonte: elaborado pelos autores (2026), a partir do histórico do repositório no GitHub.
@@ -210,13 +210,13 @@ Fonte: elaborado pelos autores (2026), a partir da [matriz vertical do Marco 4](
 | `RNF-03` | DA-05 | `identidade`, `resultados` | Regras por perfil em `SegurancaConfig`; equipe direta por `UsuarioService.ehGestorDireto` e `equipeDireta`; conferência no `ResultadoService` | `usuario` |
 | `RNF-04` | DA-07 | `identidade` | Cookie de sessão `HttpOnly` e `SameSite` em `application.yml`; HTTPS no proxy reverso. Criptografia em repouso fora do protótipo | — |
 | `RNF-05` | DA-08 | `compartilhado` | `EventoAuditoria` publicado pelos serviços e gravado por `AuditoriaService.registrar`; consulta em `AdministracaoController` | `registro_auditoria` |
-| `RNF-06` | _PENDENTE: decisão da seção 3.2_ | `privacidade`, `ciclos` | `DadosPessoaisService.dadosCadastrais`; avaliador externo só com nome e e-mail (`AvaliadorExterno`) | `usuario`, `avaliador_externo` |
+| `RNF-06` | DA-14 | `privacidade`, `ciclos` | `DadosPessoaisService.dadosCadastrais`; avaliador externo só com nome e e-mail (`AvaliadorExterno`) | `usuario`, `avaliador_externo` |
 | `RNF-07` | DA-03 | Todos | Layout responsivo com Bootstrap 5 em `templates/fragments/layout.html` | — |
 | `RNF-08` | DA-03 | `avaliacoes` | Salvamento automático (`static/js/responder-avaliacao.js` → `RespostaService.salvar`) e pendências marcadas no formulário | `rascunho_resposta` |
-| `RNF-09` | _PENDENTE: decisão da seção 3.2_ | `privacidade` | Texto do termo em `TextoTermo` e `templates/privacidade/termo.html` | `termo_consentimento` |
-| `RNF-10` | _PENDENTE: decisão da seção 3.2_ | Todos | Cor primária na variável CSS `--sgc-primaria` e logotipo no layout | — |
-| `RNF-11` | _PENDENTE: decisão da seção 3.2_ | Todos | Teste de carga fora do escopo do protótipo | — |
+| `RNF-09` | DA-03 | `privacidade` | Texto do termo em `TextoTermo` e `templates/privacidade/termo.html` | `termo_consentimento` |
+| `RNF-10` | DA-03 | Todos | Cor primária na variável CSS `--sgc-primaria` e logotipo no layout | — |
+| `RNF-11` | DA-13, DA-03 | Todos | Teste de carga fora do escopo do protótipo | — |
 | `RNF-12` | DA-04 | `resultados` | `CalculoConsolidacao` com `BigDecimal` e ordem fixa; `ConsolidacaoService.recalcular` | `resultado_consolidado` |
-| `RNF-13` | _PENDENTE: decisão da seção 3.2_ | `competencias` | Competências, questionários e escalas cadastrados pela interface (`CompetenciaService`, `QuestionarioService`) | `competencia`, `questionario`, `nivel_escala` |
+| `RNF-13` | DA-01, DA-09 | `competencias` | Competências, questionários e escalas cadastrados pela interface (`CompetenciaService`, `QuestionarioService`) | `competencia`, `questionario`, `nivel_escala` |
 
 Fonte: elaborado pelos autores (2026).
