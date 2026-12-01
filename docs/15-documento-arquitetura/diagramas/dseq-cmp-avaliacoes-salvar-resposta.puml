@@ -1,0 +1,34 @@
+@startuml dseq-cmp-avaliacoes-salvar-resposta
+!include _estilo-componentes.iuml
+title DSeq entre componentes: salvar resposta automaticamente (UC-03)
+autonumber
+actor "Avaliador" as U
+participant "AvaliacoesController" as AC
+participant "RespostaService" as RS
+participant "CicloService\n(ciclos)" as CS
+participant "RascunhoRespostaRepository" as RRR
+
+U -> AC : GET /avaliacoes/{id}
+AC -> RS : abrir(eu, id)
+RS -> CS : designacao(id)
+RS --> AC : FormularioAvaliacao (respostas do rascunho)
+AC --> U : 200 formulário
+U -> AC : POST /avaliacoes/{id}/resposta\n(perguntaId, nota, texto) via fetch,\nao mudar cada campo
+AC -> RS : salvar(eu, id, perguntaId, RespostaInformada)
+RS -> CS : designacao(id)
+CS --> RS : DesignacaoResumo
+alt não é o avaliador da designação
+  RS --> AC : AccessDeniedException
+  AC --> U : 403
+else ciclo fechado ou avaliação já enviada
+  RS --> AC : RegraDeNegocioException
+  AC --> U : 409 JSON {"erro": mensagem}
+else ciclo aberto e designação editável
+  RS -> RRR : findByDesignacaoIdAndPerguntaId(id, perguntaId)
+  RS -> RRR : save(rascunho.preencher(...))
+  RS -> CS : marcarEmPreenchimento(id)
+  RS --> AC : OffsetDateTime salvoEm
+  AC --> U : 200 JSON {"salvoEm": "14:32"}
+end
+note over U, AC : Sem JavaScript, o botão "Salvar rascunho"\nfaz POST /avaliacoes/{id}/rascunho → salvarTodas(...).
+@enduml

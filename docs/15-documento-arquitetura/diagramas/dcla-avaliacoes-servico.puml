@@ -1,0 +1,110 @@
+@startuml dcla-avaliacoes-servico
+!include _estilo-componentes.iuml
+title DCla do pacote avaliacoes: serviços e web
+hide empty members
+
+package "web" {
+  class AvaliacoesController <<Controller>> {
+    + lista(eu, model) : String
+    + formulario(eu, id, model) : String
+    + salvarUma(eu, id, perguntaId, nota, texto) : ResponseEntity
+    + salvarRascunho(eu, id, parametros, ra) : String
+    + enviar(eu, id, parametros, confirmado, model, ra) : String
+  }
+  class ExternoController <<Controller>> {
+    + formulario(token, model) : String
+    + salvarUma(token, perguntaId, nota, texto) : ResponseEntity
+    + salvarRascunho(token, parametros, ra) : String
+    + enviar(token, parametros, confirmado, model) : String
+  }
+  class ObservacoesController <<Controller>> {
+    + equipe(eu, model) : String
+    + colaborador(eu, colaboradorId, model) : String
+    + registrar(eu, form, binding, model, ra) : String
+    + editar(eu, colaboradorId, id, model) : String
+    + alterar(eu, colaboradorId, id, form, binding, model, ra) : String
+    + excluir(eu, colaboradorId, id, ra) : String
+  }
+  class ModeracaoController <<Controller>> {
+    + reabertura(ciclo, model) : String
+    + confirmarReabertura(designacaoId, model) : String
+    + reabrir(designacaoId, motivo, model, ra) : String
+    + comentarios(ciclo, model) : String
+    + ocultar(respostaId, ciclo, motivo, ra) : String
+    + exibir(respostaId, ciclo, ra) : String
+  }
+}
+package "servico" {
+  class RespostaService <<Service>> {
+    + minhas(eu) : List<GrupoDeCiclo>
+    + pendentes(eu) : long
+    + abrir(eu, designacaoId) : FormularioAvaliacao
+    + abrirExterno(token) : FormularioAvaliacao
+    + salvar(eu, designacaoId, perguntaId, r) : OffsetDateTime
+    + salvarExterno(token, perguntaId, r) : OffsetDateTime
+    + salvarTodas(eu, designacaoId, todas)
+    + salvarTodasExterno(token, todas)
+    + enviarAvaliacao(eu, designacaoId)
+    + enviarExterno(token)
+  }
+  class ModeracaoService <<Service>> {
+    + ciclosParaReabrir() : List<CicloResumo>
+    + ciclosParaModerar() : List<CicloResumo>
+    + enviadas(cicloId) : List<EnviadaParaReabrir>
+    + paraReabrir(designacaoId) : EnviadaParaReabrir
+    + reabrir(designacaoId, motivo)
+    + comentarios(cicloId) : List<ComentarioParaModeracao>
+    + aguardandoAvaliacoes(cicloId) : List<String>
+    + ocultar(respostaId, motivo)
+    + exibir(respostaId)
+  }
+  class ObservacaoService <<Service>> {
+    + equipe(eu) : List<MembroEquipe>
+    + registradasDesde(eu, desde) : long
+    + colaborador(eu, colaboradorId) : PessoaResumo
+    + doColaborador(eu, colaboradorId) : List<ObservacaoNaLista>
+    + paraEditar(eu, observacaoId) : ObservacaoResumo
+    + registrar(eu, dados : DadosObservacao) : Long
+    + alterar(eu, observacaoId, dados)
+    + excluir(eu, observacaoId)
+    + observacoesDoPeriodo(gestorId, colaboradorId, inicio, fim)
+  }
+  class ConsultaRespostasService <<Service>> {
+    + respostasDoCiclo(cicloId) : List<RespostaConsolidavel>
+    + comentariosVisiveis(cicloId, avaliadoId) : List<ComentarioResumo>
+    + avaliacoesEnviadas(cicloId, avaliadoId, relacao) : int
+  }
+  class Verificador <<Component>> {
+    ~ daDesignacao(designacaoId) : String
+  }
+  interface ResultadoAnterior {
+    + doAvaliado(avaliadoId, cicloAtualId) : Optional<ResumoResultadoAnterior>
+  }
+  class RespostaConsolidavel <<record>> {
+    avaliacaoId, avaliadoId, relacao,
+    perguntaId, competenciaId, nota, naoAvalia
+  }
+  class AvaliacaoComPendenciasException <<RegraDeNegocioException>> {
+    + pendentes() : List<PerguntaResumo>
+  }
+}
+note bottom of AvaliacaoComPendenciasException
+  Records de leitura e entrada: FormularioAvaliacao, RespostaInformada,
+  GrupoDeCiclo, AvaliacaoNaLista, EnviadaParaReabrir, ComentarioResumo,
+  ComentarioParaModeracao, ObservacaoResumo, ObservacaoNaLista, MembroEquipe,
+  DadosObservacao, ResumoResultadoAnterior. Implementações de interfaces de
+  outros pacotes: UsoQuestionarioEmRespostas (ConsultaUsoQuestionario),
+  FonteObservacoes (FonteDadosPessoais), PainelAvaliacoes e PainelObservacoes
+  (ContribuicaoPainel). DadosExemploAvaliacoes omitida.
+end note
+AvaliacoesController --> RespostaService
+ExternoController --> RespostaService
+ObservacoesController --> ObservacaoService
+ModeracaoController --> ModeracaoService
+RespostaService --> Verificador
+ModeracaoService --> Verificador
+RespostaService --> ObservacaoService
+RespostaService --> "0..1" ResultadoAnterior
+ConsultaRespostasService ..> RespostaConsolidavel
+RespostaService ..> AvaliacaoComPendenciasException
+@enduml

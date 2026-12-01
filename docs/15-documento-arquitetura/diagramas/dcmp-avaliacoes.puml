@@ -1,0 +1,87 @@
+@startuml dcmp-avaliacoes
+!include _estilo-componentes.iuml
+title DCmp do pacote avaliacoes
+left to right direction
+
+actor "Avaliador interno" as av
+actor "Avaliador externo\n(link com token)" as ext
+actor "Gestor" as ge
+actor "RH" as rh
+package "avaliacoes" {
+  package "web" {
+    component "AvaliacoesController\n/avaliacoes" as AC
+    component "ExternoController\n/externo/{token}" as EC
+    component "ObservacoesController\n/observacoes" as OC
+    component "ModeracaoController\n/moderacao" as MC
+  }
+  package "servico" {
+    component "RespostaService" as RS
+    component "ObservacaoService" as OS
+    component "ModeracaoService" as MS
+    component "ConsultaRespostasService" as CRS
+    component "Verificador\n(HMAC-SHA256)" as VE
+    component "PainelAvaliacoes /\nPainelObservacoes" as PA
+    component "UsoQuestionarioEmRespostas" as UQR
+    component "FonteObservacoes" as FO
+  }
+  package "repositorio" {
+    component "RascunhoRespostaRepository" as RRR
+    component "AvaliacaoEnviadaRepository" as AER
+    component "RespostaRepository" as RR
+    component "ObservacaoRepository" as OR
+  }
+  interface "ConsultaRespostasService\n(respostas sem autoria)" as ICRS
+  interface "ResultadoAnterior" as IRA
+}
+interface "CicloService\n(ciclos)" as ICS
+interface "QuestionarioService\n(competencias)" as IQS
+interface "UsuarioService\n(identidade)" as IUS
+interface "EmailService\n(compartilhado)" as IES
+interface "ConsultaUsoQuestionario\n(competencias)" as CUQ
+interface "FonteDadosPessoais\n(privacidade)" as FDP
+interface "ContribuicaoPainel\n(identidade)" as CP
+component "ConsolidacaoService e\nResultadoService (resultados)" as RES
+component "ResultadoAnteriorDoAvaliado\n(resultados)" as RAD
+database "PostgreSQL\n(rascunho_resposta, avaliacao_enviada,\nresposta, observacao)" as DB
+
+av --> AC : HTTPS
+ext --> EC : HTTPS
+ge --> OC : HTTPS
+rh --> MC : HTTPS
+AC --> RS
+EC --> RS
+OC --> OS
+MC --> MS
+RS --> VE
+MS --> VE
+RS --> OS : observações do período
+RS ..> IRA : resultado do ciclo anterior
+RAD -- IRA
+CRS -- ICRS
+RES ..> ICRS : usa
+RS ..> ICS : designação, marcarEnviada
+MS ..> ICS : reabrir
+OS ..> ICS
+RS ..> IQS : detalharPara
+CRS ..> IQS
+MS ..> IQS
+RS ..> IUS
+OS ..> IUS
+MS ..> IES : aviso de reabertura
+UQR -- CUQ
+FO -- FDP
+PA -- CP
+RS --> RRR
+RS --> AER
+RS --> RR
+MS --> RRR
+MS --> AER
+MS --> RR
+CRS --> AER
+CRS --> RR
+OS --> OR
+RRR --> DB
+AER --> DB
+RR --> DB
+OR --> DB
+@enduml

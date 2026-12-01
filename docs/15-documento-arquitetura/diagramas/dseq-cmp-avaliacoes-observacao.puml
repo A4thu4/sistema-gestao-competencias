@@ -1,0 +1,25 @@
+@startuml dseq-cmp-avaliacoes-observacao
+!include _estilo-componentes.iuml
+title DSeq entre componentes: registrar observação sobre a equipe (UC-08)
+autonumber
+actor "Gestor" as U
+participant "ObservacoesController" as OC
+participant "ObservacaoService" as OS
+participant "UsuarioService\n(identidade)" as US
+participant "ObservacaoRepository" as OR
+participant "AuditoriaService\n(compartilhado)" as AU
+
+U -> OC : POST /observacoes (colaboradorId, tipo,\ndescricao, dataFato)
+OC -> OS : registrar(eu, DadosObservacao)
+OS -> US : ehGestorDireto(eu.id(), colaboradorId)
+alt não é da equipe direta
+  OS --> OC : AccessDeniedException
+  OC --> U : 403
+else da equipe direta
+  OS -> OS : valida tipo, descrição e data do fato
+  OS -> OR : save(new Observacao(...))
+  OS -> AU : publishEvent(OBSERVACAO_REGISTRADA)
+  OS --> OC : id
+  OC --> U : 302 /observacoes/{colaboradorId}
+end
+@enduml
