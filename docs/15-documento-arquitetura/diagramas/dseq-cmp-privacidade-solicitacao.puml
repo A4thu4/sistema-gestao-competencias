@@ -1,0 +1,28 @@
+@startuml dseq-cmp-privacidade-solicitacao
+!include _estilo-componentes.iuml
+title DSeq entre componentes: atender solicitação do titular (UC-05)
+autonumber
+actor "RH" as U
+participant "AtendimentoController" as ATC
+participant "SolicitacaoService" as SS
+participant "SolicitacaoTitularRepository" as STR
+participant "UsuarioService\n(identidade)" as US
+participant "EmailService\n(compartilhado)" as ES
+participant "AuditoriaService\n(compartilhado)" as AU
+
+U -> ATC : POST /privacidade/solicitacoes/{id}/concluir\n(decisao, justificativa)
+ATC -> SS : concluir(eu, id, decisao, justificativa)
+SS -> SS : exigirRh(eu) e valida justificativa
+SS -> STR : findById(id)
+SS -> SS : solicitacao.concluir(decisao, justificativa, eu.id(), agora)
+SS -> US : buscar(usuarioId)
+SS -> ES : enviar(titular, "Resposta à sua solicitação <protocolo>")
+alt correção de nome atendida
+  SS -> US : corrigirNome(usuarioId, valorCorreto)
+else exclusão atendida (total ou parcial)
+  SS -> US : anonimizar(usuarioId)
+end
+SS -> AU : publishEvent(CONCLUSAO_SOLICITACAO_TITULAR)
+SS --> ATC : SolicitacaoResumo
+ATC --> U : 302 /privacidade/solicitacoes/{id}
+@enduml

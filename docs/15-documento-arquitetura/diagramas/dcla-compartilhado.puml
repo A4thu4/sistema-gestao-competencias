@@ -1,0 +1,88 @@
+@startuml dcla-compartilhado
+!include _estilo-componentes.iuml
+title DCla do pacote compartilhado
+hide empty members
+
+package "dominio" {
+  class RegistroAuditoria <<Entity>> {
+    - id : Long
+    - usuario : String
+    - acao : String
+    - detalhe : String
+    - motivo : String
+    - ocorridoEm : OffsetDateTime
+    + RegistroAuditoria(evento : EventoAuditoria)
+    + getOcorridoEmBrasilia() : LocalDateTime
+  }
+  class EmailEnviado <<Entity>> {
+    - id : Long
+    - para : String
+    - assunto : String
+    - corpo : String
+    - tipo : String
+    - criadoEm : OffsetDateTime
+  }
+  class EventoAuditoria <<record>> {
+    usuario, acao, detalhe, motivo
+    + {static} de(acao, detalhe, motivo) : EventoAuditoria
+    + comUsuario(nome : String) : EventoAuditoria
+  }
+  class RegraDeNegocioException <<RuntimeException>>
+  class NaoEncontradoException <<RuntimeException>>
+}
+package "repositorio" {
+  interface RegistroAuditoriaRepository <<JpaRepository>> {
+    + acoes() : List<String>
+    + findAllByOrderByOcorridoEmDescIdDesc(pagina) : Page
+    + existsByAcaoAndDetalheContaining(acao, trecho) : boolean
+  }
+  interface EmailEnviadoRepository <<JpaRepository>> {
+    + findAllByOrderByCriadoEmDescIdDesc(pagina) : Page
+    + findByParaOrderByIdDesc(para) : List<EmailEnviado>
+    + countByTipo(tipo) : long
+  }
+}
+package "servico" {
+  class AuditoriaService <<Service>> {
+    + registrar(evento : EventoAuditoria) <<@EventListener>>
+    + listar(filtro : FiltroAuditoria, pagina : int) : Page
+    + acoes() : List<String>
+  }
+  class EmailService <<Service>> {
+    + enviar(para, assunto, corpo, tipo : String)
+    + listar(pagina : int) : Page<EmailEnviado>
+    + enviadosPara(email : String) : List<EmailEnviado>
+  }
+  class FiltroAuditoria <<record>> {
+    usuario, acao, de, ate
+    + vazio() : boolean
+  }
+  class Rotulos <<Component>> {
+    + acao(codigo : String) : String
+    + tipoEmail(codigo : String) : String
+  }
+}
+package "web" {
+  class AdministracaoController <<Controller>> {
+    + auditoria(pagina, usuario, acao, de, ate, model) : String
+    + emails(pagina, model) : String
+  }
+  class TratamentoDeErros <<ControllerAdvice>> {
+    + acessoNegado(resposta, model) : String
+    + naoEncontrado(e, resposta, model) : String
+    + regra(e, resposta, model) : String
+  }
+}
+AuditoriaService --> RegistroAuditoriaRepository
+RegistroAuditoriaRepository ..> RegistroAuditoria
+EmailEnviadoRepository ..> EmailEnviado
+RegistroAuditoria ..> EventoAuditoria
+AuditoriaService ..> RegistroAuditoria : cria a partir do\nEventoAuditoria escutado
+EmailService --> EmailEnviadoRepository
+EmailService ..> EmailEnviado : grava
+AdministracaoController --> AuditoriaService
+AdministracaoController --> EmailService
+AuditoriaService ..> FiltroAuditoria
+TratamentoDeErros ..> RegraDeNegocioException
+TratamentoDeErros ..> NaoEncontradoException
+@enduml
