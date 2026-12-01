@@ -73,9 +73,9 @@ Projeto da disciplina Arquitetura e Desenho de Software, PUC Goiás, 2026/2.
 | Marco 4.2     | 05/11 | Casos de uso completos (1 por integrante) e resumidos                         | Concluído |
 | Marco 4.3     | 12/11 | Protótipos no Figma, ERS IEEE 830 e matriz vertical/horizontal                | Concluído |
 | Marco 4.4     | 19/11 | Revisão cruzada, versão para impressão e entrega do Marco 4                   | Concluído; envio do link até 19/11 |
-| Marco 5.1     | 23/11 | Seções 1 a 4; DImp, BPMN proposto, DCdu, DPac; UC-06 a UC-10 com telas; DCD | Em andamento |
-| Marco 5.2     | 29/11 | DCmp, DSeq e DCla por pacote; DDC e EOBD; DSeq de operação e contratos CO-01 a CO-03 | A fazer   |
-| Marco 5.3     | 02/12 | Revisão cruzada (30/11 e 01/12), Apêndice C, referências, apêndices e PDF | A fazer   |
+| Marco 5.1     | 23/11 | Seções 1 a 4; DImp, BPMN proposto, DCdu, DPac; UC-06 a UC-10 com telas; DCD | Rascunho completo (30/11), em revisão pelos autores |
+| Marco 5.2     | 29/11 | DCmp, DSeq e DCla por pacote; DDC e EOBD; DSeq de operação e contratos CO-01 a CO-03 | Rascunho completo (30/11), em revisão pelos autores |
+| Marco 5.3     | 02/12 | Revisão cruzada (30/11 e 01/12), Apêndice C, referências, apêndices e PDF | Apêndices, referências e PDF em rascunho; falta a revisão cruzada |
 | Parte III     | 03/12 | Entrega do PDF impresso; apresentação em 03 e 04/12                            | A fazer   |
 | Protótipo     | a confirmar | Implementação em Spring Boot e roteiro de demonstração                   | A fazer   |
 

@@ -40,7 +40,7 @@ Regras do enunciado (seção 7): cada item identifica autor e revisor; **todo in
 | IT-28 | ECBD: Diagrama de Classes de Dados (DCD, sem operações) | 5.3.2 | José Eduardo | Rikelmy Andrade | #54 | 5.1 |
 | IT-29 | ECBD: Dicionário de Dados Conceituais (DDC) | 5.3.2 | Rikelmy Andrade | José Eduardo | #62 | 5.2 |
 | IT-30 | Esquema Operacional de Banco de Dados (EOBD) | 5.4.1 | Rikelmy Andrade | José Eduardo | #62 | 5.2 |
-| IT-31 | DSeq de operação e contrato `CO-01` (`publicarCiclo`, UC-02) | 5.4.3, 5.4.4 | José Eduardo | Lorenzo Oliveira Maciel | #57 | 5.2 |
+| IT-31 | DSeq de operação e contrato `CO-01` (`agendar`, UC-02) | 5.4.3, 5.4.4 | José Eduardo | Lorenzo Oliveira Maciel | #57 | 5.2 |
 | IT-32 | DSeq de operação e contrato `CO-02` (`enviarAvaliacao`, UC-03) | 5.4.3, 5.4.4 | Gabriel Araújo Caetano | Rikelmy Andrade | #58 | 5.2 |
 | IT-33 | DSeq de operação e contrato `CO-03` (`consolidarResultados`, UC-04) | 5.4.3, 5.4.4 | Lorenzo Oliveira Maciel | Gabriel Araújo Caetano | #59 | 5.2 |
 | IT-34 | Referências, incluindo o uso de IA | Referências | Arthur Mamedes Borges | Lorenzo Oliveira Maciel | #65 | 5.3 |
