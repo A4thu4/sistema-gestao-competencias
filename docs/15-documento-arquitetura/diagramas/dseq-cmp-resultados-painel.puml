@@ -1,0 +1,37 @@
+@startuml dseq-cmp-resultados-painel
+!include _estilo-componentes.iuml
+title DSeq entre componentes: consultar e exportar o painel individual (UC-04)
+autonumber
+actor "Colaborador, gestor\nou RH" as U
+participant "ResultadosController" as RC
+participant "ResultadoService" as RS
+participant "CicloService\n(ciclos)" as CI
+participant "ResultadoConsolidadoRepository" as RCR
+participant "ConsultaRespostasService\n(avaliacoes)" as CRS
+participant "ExportacaoResultados" as EX
+participant "AuditoriaService\n(compartilhado)" as AU
+
+U -> RC : GET /resultados/{cicloId}/pessoas/{pessoaId}
+RC -> RS : painel(eu, cicloId, pessoaId)
+RS -> RS : conferirAcesso(eu, pessoaId)\n(o próprio, gestor direto ou RH)
+alt sem permissão
+  RS --> RC : AccessDeniedException
+  RC --> U : 403
+else permitido
+  RS -> CI : ciclo(cicloId)
+  RS -> RS : conferirDisponivel (encerrado e liberado)
+  RS -> RCR : findByCicloIdAndAvaliadoId(cicloId, pessoaId)
+  RS -> RS : MontagemPainel.montar(...)\n(mínimo de 3 respostas por grupo anônimo)
+  RS -> CRS : comentariosVisiveis(cicloId, pessoaId)
+  RS -> AU : publishEvent(RESULTADO_ACESSADO)
+  RS --> RC : PainelIndividual
+  RC --> U : 200 painel com gráfico radar e comentários
+end
+opt exportar
+  U -> RC : GET /resultados/{cicloId}/pessoas/{pessoaId}/pdf (ou /excel)
+  RC -> RS : exportarPainel(eu, cicloId, pessoaId, formato)
+  RS -> EX : painelPdf(p) ou painelExcel(p)
+  RS -> AU : publishEvent(RESULTADO_EXPORTADO)
+  RC --> U : 200 application/pdf ou .xlsx\n(Content-Disposition: attachment)
+end
+@enduml

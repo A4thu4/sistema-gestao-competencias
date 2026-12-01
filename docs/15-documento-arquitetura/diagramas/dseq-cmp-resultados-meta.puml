@@ -1,0 +1,30 @@
+@startuml dseq-cmp-resultados-meta
+!include _estilo-componentes.iuml
+title DSeq entre componentes: registrar meta no plano de desenvolvimento (UC-06)
+autonumber
+actor "Gestor" as U
+participant "PlanosController" as PC
+participant "PlanoService" as PS
+participant "UsuarioService\n(identidade)" as US
+participant "ResultadoService" as RS
+participant "MetaDesenvolvimentoRepository" as MDR
+participant "EmailService\n(compartilhado)" as ES
+participant "AuditoriaService\n(compartilhado)" as AU
+
+U -> PC : POST /planos/{colaboradorId}/metas (MetaForm)
+PC -> PS : criarMeta(eu, colaboradorId, DadosMeta)
+PS -> US : ehGestorDireto(eu.id(), colaboradorId)
+alt não é o gestor direto
+  PS --> PC : AccessDeniedException
+  PC --> U : 403
+else gestor direto
+  PS -> RS : ultimoLiberado(colaboradorId)
+  PS -> RS : montagem(cicloId, colaboradorId)
+  PS -> PS : valida competência, descrição,\nações e prazo
+  PS -> MDR : save(new MetaDesenvolvimento(...))
+  PS -> ES : enviar(colaborador, "Nova meta no seu plano...")
+  PS -> AU : publishEvent(META_CRIADA)
+  PS --> PC : id da meta
+  PC --> U : 302 /planos/{colaboradorId}
+end
+@enduml

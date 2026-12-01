@@ -1,0 +1,28 @@
+@startuml dseq-cmp-resultados-consolidar
+!include _estilo-componentes.iuml
+title DSeq entre componentes: consolidar resultados do ciclo (UC-04)
+autonumber
+participant "CicloService\n(ciclos)" as CI
+participant "ConsolidacaoService" as CS
+participant "QuestionarioService\n(competencias)" as QS
+participant "ConsultaRespostasService\n(avaliacoes)" as CRS
+participant "CalculoConsolidacao" as CC
+participant "ResultadoConsolidadoRepository" as RCR
+participant "AuditoriaService\n(compartilhado)" as AU
+
+CI -> CS : aoEncerrar(CicloEncerradoEvento(cicloId))
+CS -> CS : consolidarResultados(cicloId)
+CS -> CI : avaliadosDoCiclo(cicloId)
+loop para cada avaliado
+  CS -> CI : questionarioDoAvaliado(cicloId, avaliadoId)
+  CS -> QS : resumo(questionarioId).escalaMax()
+end
+CS -> CRS : respostasDoCiclo(cicloId)
+CRS --> CS : List<RespostaConsolidavel>\n(sem autoria)
+CS -> CC : consolidar(notas, escalaDoAvaliado)
+CC --> CS : List<LinhaConsolidada>\n(média por avaliado, competência e grupo)
+CS -> RCR : apagarDoCiclo(cicloId)
+CS -> RCR : saveAll(ResultadoConsolidado...)
+CS -> AU : publishEvent(RESULTADO_CONSOLIDADO)
+note over CS : O RH pode refazer o cálculo:\nPOST /resultados/{cicloId}/recalcular\n→ recalcular(eu, cicloId).
+@enduml
