@@ -1,0 +1,61 @@
+@startuml dcd-dados-3-resultados
+' DCD, parte 3: pacote resultados. Sem operações (ECBD). Classes de outros pacotes só com o nome.
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 45
+hide methods
+hide circle
+hide empty members
+
+package "resultados" {
+  class ResultadoConsolidado {
+    grupo: TipoAvaliador
+    media: Decimal [0..1]
+    numRespostas: Inteiro
+    escalaMax: Inteiro
+  }
+  class MetaDesenvolvimento {
+    descricao: Texto
+    acoes: Texto
+    prazo: Data
+    situacao: SituacaoMeta
+    criadaEm: DataHora
+    ultimoLembreteEm: DataHora [0..1]
+  }
+  class MetaAtualizacao {
+    situacao: SituacaoMeta
+    progresso: Texto
+    criadaEm: DataHora
+  }
+}
+
+package "ciclos" #EEEEEE {
+  class Ciclo
+}
+package "competencias" #EEEEEE {
+  class Competencia
+}
+package "identidade" #EEEEEE {
+  class Usuario
+}
+
+ResultadoConsolidado "*" --> "1" Ciclo
+ResultadoConsolidado "*" --> "1" Usuario : avaliado
+ResultadoConsolidado "*" --> "1" Competencia
+MetaDesenvolvimento "*" --> "1" Usuario : colaborador
+MetaDesenvolvimento "*" --> "1" Usuario : gestor
+MetaDesenvolvimento "*" --> "0..1" Ciclo
+MetaDesenvolvimento "*" --> "1" Competencia
+MetaDesenvolvimento "1" *-- "*" MetaAtualizacao
+MetaAtualizacao "*" --> "1" Usuario : autor
+
+note right of ResultadoConsolidado
+  Uma linha por avaliado, competência e grupo
+  no ciclo. Derivado das respostas e recalculável
+  (RF-19, RNF-02, RNF-12).
+end note
+@enduml

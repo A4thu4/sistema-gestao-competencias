@@ -174,6 +174,41 @@ def subir_titulos(texto: str) -> str:
     return "".join(saida)
 
 
+# Figura = título em negrito, imagem e linha "Fonte:". No PDF, as três ficam numa minipage para não se separarem.
+FIGURA = re.compile(r"^(\*\*Figura [^\n]+\*\*\n\n!\[[^\n]*\]\([^\n]*\)(?:\n\nFonte:[^\n]*)?)", re.M)
+MINI_INI = ("```{=latex}\n\\par\\noindent\\begin{minipage}{\\linewidth}"
+            "\\setkeys{Gin}{width=\\maxwidth,height=0.8\\textheight,keepaspectratio}\n```\n\n")
+MINI_FIM = "\n\n```{=latex}\n\\end{minipage}\\par\\medskip\n```"
+
+# Código inline longo (nomes de classes em tabelas estreitas) ganha pontos de quebra em camelCase e pontuação.
+FILTRO_LUA = r"""
+function Code(el)
+  if not FORMAT:match('latex') or utf8.len(el.text) < 14 then return nil end
+  local partes, atual, ant = {}, '', ''
+  for _, cp in utf8.codes(el.text) do
+    local c = utf8.char(cp)
+    if atual ~= '' and ((ant:match('%l') and c:match('%u')) or ant:match('[%.,_/%(%-]')) then
+      table.insert(partes, atual); atual = ''
+    end
+    atual = atual .. c; ant = c
+  end
+  table.insert(partes, atual)
+  if #partes < 2 then return nil end
+  local saida = {}
+  for i, t in ipairs(partes) do
+    if i > 1 then table.insert(saida, pandoc.RawInline('latex', '\\allowbreak{}')) end
+    table.insert(saida, pandoc.Code(t))
+  end
+  return saida
+end
+"""
+
+PREAMBULO = r"""
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere}
+"""
+
+
 def main() -> int:
     montador = Montador()
     partes = []
@@ -182,6 +217,7 @@ def main() -> int:
         if i == 0:
             partes.append("\n\n\\newpage\n\\setcounter{tocdepth}{3}\n\\tableofcontents\n\\newpage\n")
     corpo = subir_titulos("\n\n".join(partes))
+    corpo = FIGURA.sub(lambda m: MINI_INI + m.group(1) + MINI_FIM, corpo)
     cabecalho = (
         "---\n"
         f'title: "{TITULO}"\n'
@@ -209,10 +245,13 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         fonte = Path(tmp) / "documento.md"
         fonte.write_text(combinado, encoding="utf-8")
+        (Path(tmp) / "quebras.lua").write_text(FILTRO_LUA, encoding="utf-8")
+        (Path(tmp) / "preambulo.tex").write_text(PREAMBULO, encoding="utf-8")
         comando = [
             "pandoc", str(fonte), "-o", str(SAIDA),
             "-f", "markdown+gfm_auto_identifiers-implicit_figures-tex_math_dollars",
             "--pdf-engine=xelatex", "--resource-path", str(REPO),
+            "--lua-filter", str(Path(tmp) / "quebras.lua"), "-H", str(Path(tmp) / "preambulo.tex"),
         ]
         resultado = subprocess.run(comando, capture_output=True, text=True)
     if resultado.returncode != 0:

@@ -1,0 +1,94 @@
+@startuml dcmp-privacidade
+!include _estilo-componentes.iuml
+title DCmp dos pacotes privacidade e compartilhado
+left to right direction
+
+actor "Usuário interno\n(titular)" as tit
+actor "RH\n(encarregado)" as rh
+package "privacidade" {
+  package "web" as PW {
+    component "BarreiraDoTermo\n<<HandlerInterceptor>>" as BT
+    component "PrivacidadeWebConfig" as PWC
+    component "TermoController\n/privacidade/termo" as TC
+    component "MeusDadosController\n/privacidade/meus-dados" as MDC
+    component "AtendimentoController\n/privacidade/solicitacoes\n/privacidade/termos" as ATC
+  }
+  package "servico" as PS {
+    component "ConsentimentoService" as CS
+    component "SolicitacaoService" as SS
+    component "DadosPessoaisService" as DPS
+    component "PainelPrivacidade" as PP
+  }
+  package "repositorio" as PR {
+    component "TermoConsentimentoRepository" as TCR
+    component "AceiteRepository" as AR
+    component "SolicitacaoTitularRepository" as STR
+  }
+  interface "FonteDadosPessoais" as FDP
+  interface "ParticipacaoEmCiclo" as IPC
+}
+package "compartilhado" {
+  package "web" as CW {
+    component "AdministracaoController\n/auditoria, /emails" as ADC
+    component "TratamentoDeErros\n<<ControllerAdvice>>" as TE
+  }
+  package "servico" as CSV {
+    component "AuditoriaService\n<<@EventListener>>" as AUS
+    component "EmailService" as ES
+  }
+  package "repositorio" as CR {
+    component "RegistroAuditoriaRepository" as RAR
+    component "EmailEnviadoRepository" as EER
+  }
+  interface "EmailService" as IES
+  interface "EventoAuditoria\n(ApplicationEventPublisher)" as IEV
+}
+interface "UsuarioService\n(identidade)" as IUS
+interface "ContribuicaoPainel\n(identidade)" as CP
+component "FonteObservacoes (avaliacoes),\nFonteResultados e FontePlano (resultados)" as FON
+component "ParticipacaoEmCicloAberto\n(ciclos)" as PEC
+component "serviços de todos os pacotes" as TODOS
+database "PostgreSQL\n(termo_consentimento, aceite,\nsolicitacao_titular,\nregistro_auditoria, email_enviado)" as DB
+
+tit --> TC : HTTPS
+tit --> MDC : HTTPS
+rh --> ATC : HTTPS
+rh --> ADC : HTTPS
+PWC --> BT : registra em /**
+BT --> CS : aceitou termo vigente?
+TC --> CS
+MDC --> DPS
+MDC --> SS
+ATC --> SS
+ATC --> CS
+DPS --> CS
+DPS --> SS
+DPS ..> FDP : itens(usuarioId)
+FON -- FDP
+SS ..> IPC : exclusão com ciclo aberto
+PEC -- IPC
+CS ..> IUS
+SS ..> IUS : corrigirNome, anonimizar
+DPS ..> IUS
+PP -- CP
+CS ..> IES
+SS ..> IES
+ES -- IES
+CS ..> IEV
+SS ..> IEV
+TODOS ..> IEV : publishEvent
+AUS -- IEV : escuta
+TODOS ..> IES
+ADC --> AUS
+ADC --> ES
+CS --> TCR
+CS --> AR
+SS --> STR
+AUS --> RAR
+ES --> EER
+TCR --> DB
+AR --> DB
+STR --> DB
+RAR --> DB
+EER --> DB
+@enduml

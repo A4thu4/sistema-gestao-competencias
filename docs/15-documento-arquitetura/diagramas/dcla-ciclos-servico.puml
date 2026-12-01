@@ -1,0 +1,133 @@
+@startuml dcla-ciclos-servico
+!include _estilo-componentes.iuml
+title DCla do pacote ciclos: serviços e web
+hide empty members
+
+package "web" {
+  class CiclosController <<Controller>> {
+    + lista(model) : String
+    + novo(model) : String
+    + criar(form, binding, model, ra) : String
+    + dados(id, model) : String
+    + alterarDados(id, form, binding, model, ra) : String
+    + avaliados(id, model) : String
+    + salvarAvaliados(id, pessoas, cargos, areas, parametros, proximo, ra) : String
+    + removerCargo(id, cargoId, ra) : String
+    + retirarTipo(id, tipo, ra) : String
+    + avaliadores(id, model) : String
+    + incluirAvaliador(id, avaliadoId, tipo, avaliadorId, ra) : String
+    + incluirExterno(id, avaliadoId, nome, email, ra) : String
+    + removerAvaliador(id, designacaoId, avaliadoId, ra) : String
+    + refazerSugestao(id, avaliadoId, ra) : String
+    + resumo(id, model) : String
+    + agendar(id, ra) : String
+    + salvarRascunho(id, ra) : String
+    + abrirAgora(id, ra) : String
+    + encerrarAgora(id, ra) : String
+    + reenviarConvites(id, ra) : String
+  }
+  class AndamentoController <<Controller>> {
+    + painel(eu, cicloId, pessoaId, model) : String
+    + lembrete(eu, cicloId, ra) : String
+  }
+  class CicloForm {
+    + {static} novo() : CicloForm
+    + {static} de(c : CicloResumo) : CicloForm
+    + paraDados() : DadosCiclo
+  }
+}
+package "servico" {
+  class MontagemCicloService <<Service>> {
+    + listar() : List<CicloNaLista>
+    + criar(dados : DadosCiclo) : Long
+    + alterarDados(cicloId, dados) : boolean
+    + alterarEncerramento(cicloId, novaData)
+    + {static} errosDosDados(dados, hoje) : Map<String, String>
+    + salvarAvaliados(cicloId, pessoas, cargos, areas, escolhaDeQuestionario) : boolean
+    + removerCargo(cicloId, cargoId) : boolean
+    + retirarTipo(cicloId, tipo) : boolean
+    + refazerSugestao(cicloId, avaliadoId) : boolean
+    + incluirAvaliador(cicloId, avaliadoId, tipo, avaliadorId) : boolean
+    + incluirExterno(cicloId, avaliadoId, nome, email) : boolean
+    + removerDesignacao(cicloId, designacaoId) : boolean
+    + montagem(cicloId) : MontagemCiclo
+    + agendar(cicloId) : ResultadoAgendamento
+    + salvarRascunho(cicloId) : boolean
+  }
+  class CicloService <<Service>> {
+    + ciclo(id) : CicloResumo
+    + encerrados() : List<CicloResumo>
+    + abertos() : List<CicloResumo>
+    + aceitaRespostas(cicloId) : boolean
+    + designacoesDoAvaliador(usuarioId) : List<DesignacaoResumo>
+    + designacao(id) : DesignacaoResumo
+    + designacaoPorToken(token) : Optional<DesignacaoResumo>
+    + marcarEmPreenchimento(designacaoId)
+    + marcarEnviada(designacaoId)
+    + reabrir(designacaoId)
+    + designacoesDoCiclo(cicloId) : List<DesignacaoResumo>
+    + avaliadosDoCiclo(cicloId) : List<Long>
+    + questionarioDoAvaliado(cicloId, avaliadoId) : Long
+    + liberarResultado(cicloId)
+    + abrir(cicloId, manual) : ResultadoEnvio
+    + encerrar(cicloId, manual)
+    + reenviarConvites(cicloId) : ResultadoEnvio
+    + lembreteAutomatico(cicloId) : ResultadoEnvio
+    + paraAbrir() : List<Long>
+    + paraEncerrar() : List<Long>
+    + idsAbertos() : List<Long>
+  }
+  class AndamentoService <<Service>> {
+    + ciclosParaAcompanhar() : List<CicloResumo>
+    + andamento(eu, cicloId, pessoaId) : AndamentoCiclo
+    + enviarLembrete(eu, cicloId) : ResultadoEnvio
+    + pendentesDaEquipe(eu) : long
+  }
+  class ConviteService <<Service>> {
+    + linkExterno(token) : String
+    + enviarConvitesPendentes(ciclo : Ciclo) : ResultadoEnvio
+    + lembrar(ciclo : Ciclo, alvo) : ResultadoEnvio
+  }
+  class RotinaDosCiclos <<Component>> {
+    + executar() <<@Scheduled>>
+  }
+  class CicloEncerradoEvento <<record>> {
+    cicloId
+  }
+  class UsoQuestionarioEmCiclos <<Component>> {
+    + ciclosQueUsam(questionarioId) : List<String>
+  }
+  class ParticipacaoEmCicloAberto <<Component>> {
+    + participaDeCicloAberto(usuarioId) : boolean
+  }
+  class PainelCiclos <<Component>> {
+    + cartoes(usuario) : List<CartaoPainel>
+  }
+  class CicloComPendenciasException <<RegraDeNegocioException>> {
+    + pendencias() : List<String>
+  }
+}
+note bottom of CicloComPendenciasException
+  Records de leitura e entrada: CicloResumo, CicloNaLista, DesignacaoResumo,
+  DadosCiclo, MontagemCiclo, Verificacao, AvaliadoNoCiclo, AvaliadorNoCiclo,
+  QuestionarioDoCargo, AndamentoCiclo, AvaliadorNoAndamento, ItemAndamento,
+  ResultadoEnvio, ResultadoAgendamento. DadosExemploCiclos omitida.
+  UsoQuestionarioEmCiclos implementa ConsultaUsoQuestionario (competencias);
+  ParticipacaoEmCicloAberto implementa ParticipacaoEmCiclo (privacidade);
+  PainelCiclos implementa ContribuicaoPainel (identidade).
+end note
+CiclosController --> MontagemCicloService
+CiclosController --> CicloService
+CiclosController ..> CicloForm
+AndamentoController --> AndamentoService
+MontagemCicloService --> CicloService
+MontagemCicloService --> ConviteService
+AndamentoService --> CicloService
+AndamentoService --> ConviteService
+CicloService --> ConviteService
+CicloService ..> CicloEncerradoEvento : publica
+RotinaDosCiclos --> CicloService
+PainelCiclos --> MontagemCicloService
+PainelCiclos --> AndamentoService
+MontagemCicloService ..> CicloComPendenciasException
+@enduml

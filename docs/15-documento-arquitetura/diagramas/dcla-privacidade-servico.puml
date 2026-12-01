@@ -1,0 +1,96 @@
+@startuml dcla-privacidade-servico
+!include _estilo-componentes.iuml
+title DCla do pacote privacidade: serviços e web
+hide empty members
+left to right direction
+
+package "web" {
+  class TermoController <<Controller>> {
+    + termo(eu, model) : String
+    + decidir(eu, decisao, termoId, concordo, sessao, redirect) : String
+  }
+  class MeusDadosController <<Controller>> {
+    + meusDados(eu, model) : String
+    + solicitar(eu, form, erros, model, redirect) : String
+    + solicitacao(eu, id, model) : String
+    + copia(eu, model) : String
+    + copiaPdf(eu) : ResponseEntity<byte[]>
+  }
+  class AtendimentoController <<Controller>> {
+    + lista(eu, situacao, model) : String
+    + detalhe(eu, id, model) : String
+    + concluir(eu, id, decisao, justificativa, redirect) : String
+    + termos(model) : String
+    + publicar(eu, form, erros, model, redirect) : String
+  }
+  class BarreiraDoTermo <<HandlerInterceptor>> {
+    + preHandle(req, resp, handler) : boolean
+  }
+  class PrivacidadeWebConfig <<Configuration>> {
+    + addInterceptors(registry)
+  }
+}
+package "servico" {
+  class ConsentimentoService <<Service>> {
+    + termoVigente() : Optional<TermoResumo>
+    + idTermoVigente() : Optional<Long>
+    + aceitou(usuarioId, termoId) : boolean
+    + aceitouVigente(usuarioId) : boolean
+    + ultimoAceite(usuarioId) : Optional<AceiteResumo>
+    + aceites(usuarioId) : List<AceiteResumo>
+    + aceitar(eu, termoId)
+    + registrarRecusa(eu)
+    + versoes() : List<TermoResumo>
+    + publicar(eu, versao, texto, resumoMudancas) : TermoResumo
+  }
+  class SolicitacaoService <<Service>> {
+    + exclusaoPrecisaDeConfirmacao(usuarioId) : boolean
+    + registrar(eu, pedido : NovaSolicitacao) : SolicitacaoResumo
+    + doTitular(eu) : List<SolicitacaoResumo>
+    + buscarDoTitular(eu, id) : SolicitacaoResumo
+    + listar(eu, situacao) : List<SolicitacaoResumo>
+    + buscarParaAtendimento(eu, id) : SolicitacaoResumo
+    + emAnalise() : long
+    + concluir(eu, id, decisao, justificativa) : SolicitacaoResumo
+  }
+  class DadosPessoaisService <<Service>> {
+    + dadosCadastrais(eu) : List<ItemDado>
+    + gerarCopia(eu) : CopiaDados
+    + gerarPdf(eu) : byte[]
+  }
+  interface FonteDadosPessoais {
+    + titulo() : String
+    + itens(usuarioId) : List<String>
+  }
+  interface ParticipacaoEmCiclo {
+    + participaDeCicloAberto(usuarioId) : boolean
+  }
+}
+package "repositorio" {
+  interface TermoConsentimentoRepository
+  interface AceiteRepository
+  interface SolicitacaoTitularRepository
+}
+TermoController --> ConsentimentoService
+MeusDadosController --> DadosPessoaisService
+MeusDadosController --> SolicitacaoService
+MeusDadosController --> ConsentimentoService
+AtendimentoController --> SolicitacaoService
+AtendimentoController --> ConsentimentoService
+PrivacidadeWebConfig ..> BarreiraDoTermo : registra
+BarreiraDoTermo --> ConsentimentoService
+DadosPessoaisService --> ConsentimentoService
+DadosPessoaisService --> SolicitacaoService
+DadosPessoaisService --> "*" FonteDadosPessoais
+SolicitacaoService --> "*" ParticipacaoEmCiclo
+ConsentimentoService --> TermoConsentimentoRepository
+ConsentimentoService --> AceiteRepository
+SolicitacaoService --> SolicitacaoTitularRepository
+note bottom of ParticipacaoEmCiclo
+  Records de leitura e entrada: TermoResumo, AceiteResumo, SolicitacaoResumo,
+  NovaSolicitacao, CopiaDados, SecaoDados, ItemDado, TextoTermo, BlocoTexto.
+  PainelPrivacidade implementa ContribuicaoPainel (identidade).
+  Protocolo (domínio) gera o número do protocolo.
+  DadosExemploPrivacidade omitida.
+end note
+@enduml

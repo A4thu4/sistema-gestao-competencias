@@ -11,7 +11,7 @@ Protótipos das telas feitos no Figma, organizados por caso de uso.
 | [telas/TL-03-responder-avaliacao.png](telas/TL-03-responder-avaliacao.png) | Wizard de perguntas da avaliação com escala Likert (1 a 5) | Concluído |
 | [telas/TL-04-consultar-resultados.png](telas/TL-04-consultar-resultados.png) | Painel analítico com KPIs, gráfico radar e detalhamento de notas | Concluído |
 | [telas/TL-05-gerenciar-consentimento.png](telas/TL-05-gerenciar-consentimento.png) | Modal do Termo de Consentimento e Privacidade (LGPD) | Concluído |
-| `telas/TL-06-plano-desenvolvimento.png` a `telas/TL-10-login.png` | Telas dos UC-06 a UC-10 (Parte III) | A fazer |
+| [Capturas do protótipo em código](../17-prototipo/README.md#capturas) | Telas TL-01 a TL-10 implementadas, usadas como PIhc na Parte III (seção 5.2.2 do Documento de Arquitetura); TL-01 a TL-05 já com os ajustes `P-11`, `P-12` e `P-14` | Concluído (falta captura em celular, `P-13`) |
 
 ## Telas
 
@@ -28,7 +28,7 @@ Protótipos das telas feitos no Figma, organizados por caso de uso.
 | TL-09 | Reabrir avaliação e moderar comentários | [UC-09](../11-casos-de-uso/UC-09-reabrir-avaliacao-moderar-comentarios.md) | RH | `RF-16`, `RF-22`, `RNF-05` | Arthur Mamedes Borges (Parte III) |
 | TL-10 | Login | [UC-10](../11-casos-de-uso/UC-10-autenticar-se.md) | Todos os perfis | `RF-31` a `RF-33` | Rikelmy Andrade (Parte III) |
 
-Na Parte III o enunciado pede um protótipo para **cada** caso de uso, então as telas TL-06 a TL-10 entram no mesmo arquivo do Figma, feitas por quem escreve o caso de uso, reaproveitando os componentes das telas TL-01 a TL-05 e exportadas para `telas/` com estes nomes, que o `gerar-pdf.py` procura: `TL-06-plano-desenvolvimento.png`, `TL-07-andamento-ciclo.png`, `TL-08-observacoes-equipe.png`, `TL-09-reabrir-moderar.png` e `TL-10-login.png`. Os ajustes apontados na [revisão cruzada do Marco 4](../09-revisao/revisao-cruzada-marco4.md#4-pendências) (`P-11` a `P-14`, incluindo a versão para celular e tablet) entram agora, na Parte III (item IT-21) (`Q-20` da [ERS](../13-especificacao-requisitos/ers-ieee830.md#apêndice-b--questões-em-aberto-e-alterações-propostas)). A ligação completa entre requisitos, casos de uso e telas está na [matriz vertical](../14-rastreabilidade/matriz-vertical.md).
+Na Parte III o enunciado pede um protótipo para **cada** caso de uso. Como as telas TL-01 a TL-10 foram implementadas no [protótipo em código](../17-prototipo/README.md), o Documento de Arquitetura (seção 5.2.2) usa as capturas dessas telas como PIhc, e as telas do Figma ficam como a versão de desenho do Marco 4. As capturas já trazem os ajustes da [revisão cruzada do Marco 4](../09-revisao/revisao-cruzada-marco4.md#4-pendências) `P-11`, `P-12` e `P-14` (item IT-21); falta a captura na largura de celular pedida em `P-13` (`Q-20` da [ERS](../13-especificacao-requisitos/ers-ieee830.md#apêndice-b--questões-em-aberto-e-alterações-propostas)). A ligação completa entre requisitos, casos de uso e telas está na [matriz vertical](../14-rastreabilidade/matriz-vertical.md).
 
 ## Convenções
 

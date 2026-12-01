@@ -1,0 +1,40 @@
+@startuml dseq-cmp-competencias-publicar-questionario
+!include _estilo-componentes.iuml
+title DSeq entre componentes: publicar questionário (UC-01)
+autonumber
+actor "RH" as U
+participant "QuestionariosController" as QC
+participant "QuestionarioService" as QS
+participant "QuestionarioRepository" as QR
+collections "ConsultaUsoQuestionario\n(ciclos e avaliacoes)" as CUQ
+participant "ApplicationEventPublisher" as EV
+participant "AuditoriaService\n(compartilhado)" as AU
+
+U -> QC : POST /competencias/questionarios/{id}/publicar
+QC -> QS : publicar(id)
+QS -> QR : findById(id)
+QR --> QS : Questionario
+alt já publicado
+  QS --> QC : lista vazia
+else rascunho
+  QS -> QS : editavel(id)
+  QS -> CUQ : possuiRespostas(id), ciclosQueUsam(id)
+  CUQ --> QS : UsoQuestionario
+  alt questionário em uso (bloqueado)
+    QS --> QC : RegraDeNegocioException(motivo)
+    QC --> U : página de erro com o motivo
+  else livre
+    QS -> QS : pendencias(q)\n(competência sem pergunta, escala incompleta...)
+    alt há pendências
+      QS --> QC : List<String> pendências
+      QC --> U : 302 editor do questionário,\ncom as pendências
+    else sem pendências
+      QS -> QS : q.publicar()
+      QS -> EV : publishEvent(QUESTIONARIO_PUBLICADO)
+      EV -> AU : registrar(evento)
+      QS --> QC : lista vazia
+      QC --> U : 302 /competencias/questionarios
+    end
+  end
+end
+@enduml

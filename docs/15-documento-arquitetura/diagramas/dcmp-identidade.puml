@@ -1,0 +1,51 @@
+@startuml dcmp-identidade
+!include _estilo-componentes.iuml
+title DCmp do pacote identidade
+
+actor "Usuário interno\n(RH, gestor, colaborador)" as usuario
+component "Spring Security\n(cadeia de filtros)" as SS <<framework>>
+
+package "identidade" {
+  package "web" {
+    component "SegurancaConfig" as SC <<configuration>>
+    component "LoginController" as LC
+    component "InicioController" as IC
+    component "PessoasController" as PC
+  }
+  package "servico" {
+    component "AutenticacaoService" as AS
+    component "UsuarioService" as US
+  }
+  package "repositorio" {
+    component "UsuarioRepository" as UR
+    component "CargoRepository" as CR
+  }
+  interface "UserDetailsService" as UDS
+  interface "ContribuicaoPainel" as CP
+  interface "UsuarioService\n(pessoas, cargos, equipe)" as IUS
+}
+
+package "outros pacotes" {
+  component "Painel* de competencias, ciclos,\navaliacoes, resultados e privacidade" as PAI
+  component "serviços de competencias, ciclos,\navaliacoes, resultados e privacidade" as OUT
+}
+database "PostgreSQL\n(usuario, cargo)" as DB
+
+usuario --> SS : HTTPS
+SS --> LC : GET /login
+SS --> IC : GET /
+SS --> PC : GET /pessoas
+SC ..> SS : configura regras\npor perfil
+AS -- UDS
+SS ..> UDS : autentica
+US -- IUS
+PC --> US
+OUT ..> IUS : usa
+PAI -- CP
+IC ..> CP : cartões da\npágina inicial
+AS --> UR
+US --> UR
+US --> CR
+UR --> DB
+CR --> DB
+@enduml

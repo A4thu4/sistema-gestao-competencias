@@ -1,0 +1,40 @@
+@startuml dseq-cmp-avaliacoes-enviar
+!include _estilo-componentes.iuml
+title DSeq entre componentes: enviar avaliação (UC-03)
+autonumber
+actor "Avaliador" as U
+participant "AvaliacoesController" as AC
+participant "RespostaService" as RS
+participant "CicloService\n(ciclos)" as CS
+participant "QuestionarioService\n(competencias)" as QS
+participant "RascunhoRespostaRepository" as RRR
+participant "Verificador" as VE
+participant "AvaliacaoEnviadaRepository" as AER
+participant "RespostaRepository" as RR
+
+note over U, AC : O primeiro POST (confirmado=false) salva as respostas e\nmostra a confirmação ou as pendências. O fluxo abaixo é o\nsegundo POST, depois que o avaliador confirma.
+U -> AC : POST /avaliacoes/{id}/enviar (confirmado=true)
+AC -> RS : salvarTodas(eu, id, respostas do formulário)
+AC -> RS : enviarAvaliacao(eu, id)
+RS -> CS : designacao(id)
+CS --> RS : DesignacaoResumo
+RS -> QS : detalharPara(questionarioId, relacao)
+QS --> RS : QuestionarioCompleto
+RS -> RRR : findByDesignacaoId(id)
+RRR --> RS : rascunhos
+RS -> RS : pendentes(q, respostas)
+alt há obrigatórias sem resposta
+  RS --> AC : AvaliacaoComPendenciasException(pendentes)
+  AC --> U : 200 formulário com a mensagem de erro
+else completa
+  RS -> VE : daDesignacao(id)
+  VE --> RS : verificador (HMAC da designação)
+  RS -> AER : save(new AvaliacaoEnviada(ciclo, avaliado,\nrelacao, questionario, verificador))
+  note right of AER : id UUID aleatório; sem avaliador,\nsem designação e sem data (DA-06)
+  RS -> RR : saveAll(respostas)
+  RS -> RRR : deleteAll(rascunhos)
+  RS -> CS : marcarEnviada(id)
+  RS --> AC : ok (uma transação)
+  AC --> U : 302 /avaliacoes ("Avaliação enviada")
+end
+@enduml

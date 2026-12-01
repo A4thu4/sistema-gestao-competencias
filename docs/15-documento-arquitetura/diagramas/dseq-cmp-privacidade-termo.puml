@@ -1,0 +1,42 @@
+@startuml dseq-cmp-privacidade-termo
+!include _estilo-componentes.iuml
+title DSeq entre componentes: exigir e registrar o aceite do termo (UC-05)
+autonumber
+actor "Usuário" as U
+participant "BarreiraDoTermo" as BT
+participant "TermoController" as TC
+participant "ConsentimentoService" as CS
+participant "TermoConsentimentoRepository" as TCR
+participant "AceiteRepository" as AR
+participant "AuditoriaService\n(compartilhado)" as AU
+
+U -> BT : GET qualquer página (autenticado)
+BT -> CS : idTermoVigente()
+alt aceite do termo vigente já está na sessão
+  BT --> U : segue para o controller da página
+else ainda não conferido nesta sessão
+  BT -> CS : aceitou(usuarioId, termoId)
+  CS -> AR : existsByUsuarioIdAndTermo_Id(...)
+  alt já aceitou
+    BT -> BT : guarda TERMO_ACEITO na sessão
+    BT --> U : segue para o controller da página
+  else não aceitou
+    BT --> U : 302 Location: /privacidade/termo
+    U -> TC : GET /privacidade/termo
+    TC --> U : 200 termo vigente
+    U -> TC : POST /privacidade/termo\n(decisao=aceitar, termoId, concordo)
+    TC -> CS : aceitar(eu, termoId)
+    CS -> TCR : findFirstByOrderByVigenteDesdeDescIdDesc()
+    alt termo mudou durante a leitura
+      CS --> TC : RegraDeNegocioException
+      TC --> U : 302 /privacidade/termo com o aviso
+    else termo vigente
+      CS -> AR : save(new Aceite(usuarioId, termo, agora))
+      CS -> AU : publishEvent(ACEITE_TERMO)
+      TC -> TC : sessao.setAttribute(TERMO_ACEITO, termoId)
+      TC --> U : 302 Location: /
+    end
+  end
+end
+note over U, TC : Se o usuário recusa, TermoController chama\nregistrarRecusa(eu) (RECUSA_TERMO) e o sistema\ncontinua bloqueado.
+@enduml

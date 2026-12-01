@@ -1,0 +1,32 @@
+@startuml dseq-cmp-competencias-salvar-questionario
+!include _estilo-componentes.iuml
+title DSeq entre componentes: salvar questionário no editor (UC-01)
+autonumber
+actor "RH" as U
+participant "QuestionariosController" as QC
+participant "QuestionarioService" as QS
+collections "ConsultaUsoQuestionario\n(ciclos e avaliacoes)" as CUQ
+participant "UsuarioService\n(identidade)" as US
+participant "CompetenciaRepository" as CR
+participant "CompetenciaService" as CS
+
+U -> QC : POST /competencias/questionarios/{id}\n(QuestionarioForm, acao)
+QC -> QS : salvar(id, DadosQuestionario)
+QS -> CUQ : possuiRespostas(id), ciclosQueUsam(id)
+CUQ --> QS : UsoQuestionario
+alt bloqueado (há respostas ou ciclo usando)
+  QS --> QC : RegraDeNegocioException(motivo)
+  QC --> U : página de erro com o motivo
+else editável
+  QS -> US : cargo(cargoId)
+  US --> QS : CargoResumo
+  QS -> CR : findAllById(competenciaIds)
+  CR --> QS : competências existentes
+  QS -> QS : definirEscala, definirCompetencias,\nnovaPergunta / definir, manterSomente
+  opt padraoDoCargo marcado
+    QS -> CS : definirPadraoDoCargo(cargoId, competenciaIds)
+  end
+  QS --> QC : ok (transação confirmada)
+  QC --> U : 302 editor do questionário\n("Rascunho salvo")
+end
+@enduml

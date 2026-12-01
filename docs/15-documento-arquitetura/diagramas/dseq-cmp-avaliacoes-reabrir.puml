@@ -1,0 +1,36 @@
+@startuml dseq-cmp-avaliacoes-reabrir
+!include _estilo-componentes.iuml
+title DSeq entre componentes: reabrir avaliação enviada (UC-09)
+autonumber
+actor "RH" as U
+participant "ModeracaoController" as MC
+participant "ModeracaoService" as MS
+participant "CicloService\n(ciclos)" as CS
+participant "Verificador" as VE
+participant "AvaliacaoEnviadaRepository" as AER
+participant "RespostaRepository" as RR
+participant "RascunhoRespostaRepository" as RRR
+participant "AuditoriaService\n(compartilhado)" as AU
+participant "EmailService\n(compartilhado)" as ES
+
+U -> MC : POST /moderacao/reabrir/{designacaoId} (motivo)
+MC -> MS : reabrir(designacaoId, motivo)
+MS -> CS : designacao(designacaoId)
+MS -> CS : aceitaRespostas(cicloId)
+alt não enviada, ciclo encerrado ou sem motivo
+  MS --> MC : RegraDeNegocioException
+  MC --> U : 200 confirmação com a mensagem
+else pode reabrir
+  MS -> VE : daDesignacao(designacaoId)
+  MS -> AER : findByVerificador(verificador)
+  AER --> MS : AvaliacaoEnviada
+  MS -> RR : findByAvaliacaoEnviadaId(id)
+  MS -> RR : deleteAll(respostas)
+  MS -> AER : delete(avaliacao)
+  MS -> RRR : saveAll(rascunhos com as mesmas respostas)
+  MS -> CS : reabrir(designacaoId)
+  MS -> AU : publishEvent(AVALIACAO_REABERTA, motivo)
+  MS -> ES : enviar(avaliador, aviso com o motivo)
+  MC --> U : 302 /moderacao ("Avaliação reaberta")
+end
+@enduml

@@ -4,13 +4,13 @@
 |--------------------|--------------------------------------------------------|
 | **Disciplina** | Desenho e Arquitetura de Software — PUC Goiás — Semestre 2026/2 |
 | **Tarefa** | Atividade Prática Supervisionada (APS), Parte III — Arquitetura e Desenho Detalhado |
-| **Autoria** (ordem alfabética) | Arthur Mamedes Borges; Gabriel Araújo Caetano; José Eduardo _sobrenome_; Lorenzo Oliveira Maciel; Rikelmy Andrade |
+| **Autoria** (ordem alfabética) | Arthur Mamedes Borges; Gabriel Araújo Caetano; José Eduardo _PENDENTE: sobrenome completo_; Lorenzo Oliveira Maciel; Rikelmy Andrade |
 | **Repositório** | <https://github.com/A4thu4/sistema-gestao-competencias> |
 | **Data de entrega** | 03/12/2026 |
 
-> Dica: só entra na autoria quem contribuiu (regra 1 do enunciado). Confirme o nome completo de cada integrante antes do PDF final.
+Autor: Arthur Mamedes Borges · Revisor: Gabriel Araújo Caetano · Issue: #65 · Referências: ANTHROPIC (2026), Apêndice B, Seção B.15
 
-Autor: Arthur Mamedes Borges · Revisor: Gabriel Araújo Caetano · Issue: #65
+A autoria traz só os integrantes que contribuíram com algum item, em ordem alfabética (regra 1 do enunciado). A Tabela 0.1 mostra o autor e o revisor de cada item de informação; todo integrante é autor e revisor de algum item, e ninguém revisa o item que escreveu. A Tabela 0.2 registra as versões do documento.
 
 ## Autoria e revisão dos itens de informação
 
@@ -48,7 +48,7 @@ Autor: Arthur Mamedes Borges · Revisor: Gabriel Araújo Caetano · Issue: #65
 | IT-28 | Diagrama de Classes de Dados (DCD) | 5.3.2 | José Eduardo | Rikelmy Andrade |
 | IT-29 | Dicionário de Dados Conceituais (DDC) | 5.3.2 | Rikelmy Andrade | José Eduardo |
 | IT-30 | Esquema Operacional de Banco de Dados (EOBD) | 5.4.1 | Rikelmy Andrade | José Eduardo |
-| IT-31 | DSeq e contrato CO-01 (`publicarCiclo`) | 5.4.3, 5.4.4 | José Eduardo | Lorenzo Oliveira Maciel |
+| IT-31 | DSeq e contrato CO-01 (`agendar`) | 5.4.3, 5.4.4 | José Eduardo | Lorenzo Oliveira Maciel |
 | IT-32 | DSeq e contrato CO-02 (`enviarAvaliacao`) | 5.4.3, 5.4.4 | Gabriel Araújo Caetano | Rikelmy Andrade |
 | IT-33 | DSeq e contrato CO-03 (`consolidarResultados`) | 5.4.3, 5.4.4 | Lorenzo Oliveira Maciel | Gabriel Araújo Caetano |
 | IT-34 | Referências | — | Arthur Mamedes Borges | Lorenzo Oliveira Maciel |
@@ -59,7 +59,12 @@ Fonte: elaborado pelos autores (2026).
 
 ## Controle de versões
 
+**Tabela 0.2 — Versões do documento**
+
 | Versão | Data | Autor | Alteração |
 |--------|------------|------------------------|--------------------------------------------------------|
 | 0.1 | 16/11/2026 | Arthur Mamedes Borges | Estrutura inicial |
 | 0.2 | 19/11/2026 | Arthur Mamedes Borges | Estrutura alinhada ao enunciado da Parte III e divisão de autoria e revisão |
+| 0.3 | 30/11/2026 | Gabriel Araújo Caetano | Rascunho completo dos 36 itens para a revisão cruzada, redigido com apoio de IA (Apêndice B, Seções B.10 a B.15) |
+
+Fonte: elaborado pelos autores (2026).

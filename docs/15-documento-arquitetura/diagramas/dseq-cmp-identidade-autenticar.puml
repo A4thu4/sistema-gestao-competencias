@@ -1,0 +1,38 @@
+@startuml dseq-cmp-identidade-autenticar
+!include _estilo-componentes.iuml
+title DSeq entre componentes: autenticar usuário (UC-10)
+autonumber
+actor "Usuário" as U
+participant "Spring Security\n(cadeia de filtros)" as SS
+participant "AutenticacaoService" as AS
+participant "UsuarioRepository" as UR
+database "PostgreSQL" as DB
+participant "InicioController" as IC
+collections "ContribuicaoPainel\n(Painel* dos pacotes)" as CP
+
+U -> SS : POST /login (email, senha, _csrf)
+SS -> AS : loadUserByUsername(email)
+AS -> UR : findByEmailIgnoreCase(email)
+UR -> DB : select usuario
+DB --> UR : linha
+UR --> AS : Optional<Usuario>
+alt usuário encontrado
+  AS --> SS : UsuarioAutenticado
+  SS -> SS : PasswordEncoder.matches(senha, senhaHash)\ne confere isEnabled() (ativo)
+else e-mail não cadastrado
+  AS --> SS : UsernameNotFoundException
+end
+alt credenciais válidas
+  SS -> SS : troca o id da sessão\n(sessionFixation changeSessionId)
+  SS --> U : 302 Location: /  (cookie JSESSIONID)
+  U -> SS : GET /
+  SS -> IC : inicio(eu, model)
+  loop para cada contribuição registrada
+    IC -> CP : cartoes(eu)
+    CP --> IC : List<CartaoPainel>
+  end
+  IC --> U : 200 página inicial (Thymeleaf)
+else senha errada, usuário inativo ou inexistente
+  SS --> U : 302 Location: /login?erro
+end
+@enduml

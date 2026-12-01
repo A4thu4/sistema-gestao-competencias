@@ -1,0 +1,34 @@
+@startuml dseq-cmp-ciclos-lembrete
+!include _estilo-componentes.iuml
+title DSeq entre componentes: acompanhar andamento e lembrar pendentes (UC-07)
+autonumber
+actor "RH ou gestor" as U
+participant "AndamentoController" as AC
+participant "AndamentoService" as AS
+participant "CicloService" as CS
+participant "DesignacaoRepository" as DR
+participant "UsuarioService\n(identidade)" as US
+participant "ConviteService" as CVS
+participant "EmailService\n(compartilhado)" as ES
+
+U -> AC : GET /ciclos/andamento?cicloId=..
+AC -> AS : andamento(eu, cicloId, pessoaId)
+AS -> CS : entidade(cicloId)
+AS -> DR : findByCicloIdOrderById(cicloId)
+AS -> US : equipeDireta(eu.id()) (só para gestor;\nRH vê a organização toda)
+AS --> AC : AndamentoCiclo (percentual, pendentes)
+AC --> U : 200 painel de andamento
+U -> AC : POST /ciclos/andamento/{cicloId}/lembrete
+AC -> AS : enviarLembrete(eu, cicloId)
+alt ciclo não está aberto
+  AS --> AC : RegraDeNegocioException
+else ciclo aberto
+  AS -> CVS : lembrar(ciclo, designações visíveis)
+  loop avaliador pendente ainda não lembrado hoje
+    CVS -> ES : enviar(email, lembrete)
+  end
+  CVS --> AS : ResultadoEnvio
+  AS -> AS : publishEvent(LEMBRETE_ENVIADO)
+end
+AC --> U : 302 /ciclos/andamento com a mensagem
+@enduml

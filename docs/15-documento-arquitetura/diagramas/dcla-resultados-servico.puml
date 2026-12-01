@@ -1,0 +1,92 @@
+@startuml dcla-resultados-servico
+!include _estilo-componentes.iuml
+title DCla do pacote resultados: serviços e web
+hide empty members
+
+package "web" {
+  class ResultadosController <<Controller>> {
+    + lista(eu, ciclo, model) : String
+    + painel(eu, cicloId, pessoaId, model) : String
+    + exportarPainel(eu, cicloId, pessoaId, formato) : ResponseEntity<byte[]>
+    + liberar(eu, cicloId, ra) : String
+    + recalcular(eu, cicloId, ra) : String
+    + equipe(eu, cicloId, gestor, area, model) : String
+    + exportarEquipe(eu, cicloId, formato, gestor, area) : ResponseEntity<byte[]>
+  }
+  class PlanosController <<Controller>> {
+    + inicio(eu, model) : String
+    + plano(eu, colaboradorId, model) : String
+    + criar(eu, colaboradorId, form, binding, model, ra) : String
+    + atualizar(eu, metaId, situacao, progresso, colaboradorId, ra) : String
+    + lembrete(eu, colaboradorId, ra) : String
+  }
+}
+package "servico" {
+  class ConsolidacaoService <<Service>> {
+    + aoEncerrar(evento : CicloEncerradoEvento) <<@EventListener>>
+    + recalcular(eu, cicloId) : int
+    + consolidarResultados(cicloId) : int
+    + gravar(cicloId, linhas) : int
+  }
+  class ResultadoService <<Service>> {
+    + ciclosDisponiveis(eu) : List<CicloDisponivel>
+    + pessoasDoCiclo(eu, cicloId) : List<PessoaComResultado>
+    + gestoresComEquipe() : List<PessoaResumo>
+    + areas() : List<String>
+    + liberar(eu, cicloId) : int
+    + liberarCiclo(cicloId) : int
+    + aguardandoLiberacao() : List<CicloResumo>
+    + painel(eu, cicloId, pessoaId) : PainelIndividual
+    + exportarPainel(eu, cicloId, pessoaId, formato) : ArquivoExportado
+    + relatorioEquipe(eu, cicloId, gestorId) : RelatorioEquipe
+    + relatorioArea(eu, cicloId, area) : RelatorioEquipe
+    + exportarRelatorio(eu, cicloId, gestorId, area, formato) : ArquivoExportado
+    + montagem(cicloId, pessoaId) : Montagem
+    + ciclosLiberadosDe(pessoaId) : List<CicloResumo>
+    + ciclosEncerradosComResultado(pessoaId) : List<CicloResumo>
+    + ultimoLiberado(pessoaId) : Optional<CicloResumo>
+  }
+  class PlanoService <<Service>> {
+    + pessoas(eu) : List<MembroPlano>
+    + plano(eu, colaboradorId) : PlanoDesenvolvimento
+    + metasDe(colaboradorId) : List<MetaResumo>
+    + metasDaEquipeEmAndamento(gestorId) : long
+    + metasAbertasDe(colaboradorId) : long
+    + criarMeta(eu, colaboradorId, dados : DadosMeta) : Long
+    + atualizarMeta(eu, metaId, situacao, progresso) : Long
+    + lembrarAgora(eu, colaboradorId) : int
+    + enviarLembretesTrimestrais() : int
+    + enviarLembretesTrimestrais(agora) : int
+  }
+  class ExportacaoResultados <<Component>> {
+    + painelPdf(p : PainelIndividual) : byte[]
+    + painelExcel(p : PainelIndividual) : byte[]
+    + relatorioPdf(r : RelatorioEquipe) : byte[]
+    + relatorioExcel(r : RelatorioEquipe) : byte[]
+  }
+  class RotinaLembreteMetas <<Component>> {
+    + executar() <<@Scheduled>>
+  }
+  class ResultadoAnteriorDoAvaliado <<Component>> {
+    + doAvaliado(avaliadoId, cicloAtualId) : Optional<ResumoResultadoAnterior>
+  }
+  class ResultadoIndisponivelException <<RuntimeException>>
+}
+note bottom of ResultadoIndisponivelException
+  Records de leitura e entrada: PainelIndividual, RelatorioEquipe, CicloDisponivel,
+  PessoaComResultado, LinhaCompetencia, NotaGrupo, DadosRadar, SerieGrafico, Evolucao,
+  ComentarioPainel, PlanoDesenvolvimento, MembroPlano, MetaResumo, AtualizacaoMeta,
+  SugestaoMeta, DadosMeta, ArquivoExportado. Utilitários: Formatos, Grupos.
+  Implementações de interfaces de outros pacotes: ResultadoAnteriorDoAvaliado
+  (ResultadoAnterior), FonteResultados e FontePlano (FonteDadosPessoais),
+  PainelResultados (ContribuicaoPainel). DadosExemploResultados omitida.
+end note
+ResultadosController --> ResultadoService
+ResultadosController --> ConsolidacaoService
+PlanosController --> PlanoService
+PlanoService --> ResultadoService
+ResultadoService --> ExportacaoResultados
+RotinaLembreteMetas --> PlanoService
+ResultadoAnteriorDoAvaliado --> ResultadoService
+ResultadoService ..> ResultadoIndisponivelException
+@enduml

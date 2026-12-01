@@ -1,0 +1,29 @@
+@startuml dseq-cmp-privacidade-copia-dados
+!include _estilo-componentes.iuml
+title DSeq entre componentes: gerar cópia dos dados pessoais (UC-05)
+autonumber
+actor "Titular" as U
+participant "MeusDadosController" as MDC
+participant "DadosPessoaisService" as DPS
+participant "UsuarioService\n(identidade)" as US
+participant "ConsentimentoService" as CS
+participant "SolicitacaoService" as SS
+collections "FonteDadosPessoais\n(FonteObservacoes, FonteResultados,\nFontePlano)" as FDP
+
+U -> MDC : GET /privacidade/meus-dados/copia
+MDC -> DPS : gerarCopia(eu)
+loop para cada FonteDadosPessoais registrada (em ordem)
+  DPS -> FDP : titulo(), itens(eu.id())
+  FDP --> DPS : List<String>
+end
+DPS -> US : buscar(eu.id()) (dados cadastrais)
+DPS -> CS : aceites(eu.id())
+DPS -> SS : doUsuario(eu.id())
+DPS --> MDC : CopiaDados
+MDC --> U : 200 cópia na tela
+opt baixar em PDF
+  U -> MDC : GET /privacidade/meus-dados/copia.pdf
+  MDC -> DPS : gerarPdf(eu)
+  MDC --> U : 200 application/pdf
+end
+@enduml

@@ -1,0 +1,75 @@
+@startuml dcmp-ciclos
+!include _estilo-componentes.iuml
+title DCmp do pacote ciclos
+left to right direction
+
+actor "RH" as rh
+actor "Gestor" as ge
+package "ciclos" {
+  package "web" {
+    component "CiclosController\n/ciclos" as CC
+    component "AndamentoController\n/ciclos/andamento" as AC
+  }
+  package "servico" {
+    component "MontagemCicloService" as MCS
+    component "CicloService" as CS
+    component "AndamentoService" as AS
+    component "ConviteService" as CVS
+    component "RotinaDosCiclos\n<<@Scheduled>>" as RC
+    component "PainelCiclos" as PCi
+    component "UsoQuestionarioEmCiclos" as UQC
+    component "ParticipacaoEmCicloAberto" as PEC
+  }
+  package "repositorio" {
+    component "CicloRepository" as CR
+    component "DesignacaoRepository" as DR
+    component "AvaliadorExternoRepository" as AER
+  }
+  interface "CicloService\n(ciclos e designações)" as ICS
+  interface "CicloEncerradoEvento" as CEE
+}
+  interface "QuestionarioService\n(competencias)" as IQS
+  interface "UsuarioService\n(identidade)" as IUS
+  interface "EmailService\n(compartilhado)" as IES
+  interface "ConsultaUsoQuestionario\n(competencias)" as CUQ
+  interface "ParticipacaoEmCiclo\n(privacidade)" as IPC
+  interface "ContribuicaoPainel\n(identidade)" as CP
+  component "avaliacoes, resultados" as CONS
+  component "ConsolidacaoService\n(resultados)" as CONSOL
+database "PostgreSQL\n(ciclo, ciclo_avaliado, ciclo_questionario,\ndesignacao, avaliador_externo)" as DB
+
+rh --> CC : HTTPS
+rh --> AC : HTTPS
+ge --> AC : HTTPS
+CC --> MCS
+CC --> CS
+AC --> AS
+MCS --> CS
+AS --> CS
+MCS --> CVS
+AS --> CVS
+CS --> CVS
+RC --> CS : abrir, encerrar,\nlembreteAutomatico
+CS -up- ICS
+CONS ..> ICS : usa
+CS ..> CEE : publica ao encerrar
+CONSOL ..> CEE : escuta
+MCS ..> IQS : publicadosDoCargo
+MCS ..> IUS
+CVS ..> IUS
+CVS ..> IES : convites e lembretes
+UQC -- CUQ
+PEC -- IPC
+PCi -- CP
+CS --> CR
+CS --> DR
+MCS --> CR
+MCS --> DR
+MCS --> AER
+CVS --> DR
+CVS --> AER
+AS --> DR
+CR --> DB
+DR --> DB
+AER --> DB
+@enduml

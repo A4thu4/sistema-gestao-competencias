@@ -1,0 +1,86 @@
+@startuml dpn-ciclo-avaliacao-proposto
+' Processo de negócio proposto (DPN): ciclo de avaliação de competências com o sistema.
+' Diagrama de atividades UML com raias (OMG, 2017), aceito pelo enunciado no lugar do BPMN. Item IT-09, seção 5.1.2.
+' Entre colchetes: caso de uso que realiza a atividade e dores do processo atual que ela resolve (docs/07-bpmn/dores.md).
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 10
+skinparam shadowing false
+skinparam ActivityBackgroundColor #F7F9FB
+skinparam ActivityBorderColor #555555
+skinparam SwimlaneTitleFontStyle bold
+skinparam ArrowColor #333333
+
+|RH|
+start
+:Manter competências, níveis da escala
+e questionários por cargo
+[UC-01; D-05, D-07, D-12];
+:Criar ciclo: período, cargos, avaliados,
+avaliadores e convidados externos
+[UC-02; D-06];
+:Publicar o ciclo (agendado);
+|Sistema|
+:Abrir o ciclo na data de início
+e enviar os convites por e-mail
+[UC-02; D-03];
+fork
+  |Gestor|
+  :Registrar observações da equipe
+  ao longo do período
+  [UC-08; D-08];
+  :Avaliar a equipe direta, com as observações
+  e o resultado do ciclo anterior ao lado
+  [UC-03; D-07, D-08];
+fork again
+  |Colaborador|
+  :Autoavaliar-se e avaliar pares e o líder.
+  O avaliador externo responde pelo link
+  individual, sem conta
+  [UC-03; D-02, D-06, D-11];
+fork again
+  |RH|
+  :Acompanhar o andamento
+  e lembrar os pendentes
+  [UC-07; D-04];
+  if (Avaliador pediu correção\nde avaliação enviada?) then (sim)
+    :Reabrir a avaliação com motivo
+    [UC-09];
+  else (não)
+  endif
+fork again
+  |Sistema|
+  :Lembrar por e-mail os pendentes
+  (3 dias antes e no último dia)
+  [UC-07; D-04];
+end fork
+|Sistema|
+:Encerrar o ciclo na data final e
+consolidar os resultados (mínimo de
+3 respostas por grupo)
+[UC-04; D-01, D-09];
+|RH|
+:Moderar comentários ofensivos
+[UC-09];
+:Liberar os resultados do ciclo
+[UC-04; D-11];
+|Colaborador|
+:Consultar o próprio resultado
+(radar, grupos, comentários, evolução)
+[UC-04; D-09, D-11];
+|Gestor|
+:Consultar os resultados da equipe
+e conduzir a conversa de feedback
+[UC-04; D-09];
+:Registrar metas do plano de desenvolvimento
+nas competências de menor nota
+[UC-06; D-10];
+|Colaborador|
+:Registrar o progresso das metas
+[UC-06; D-10];
+|Sistema|
+:Lembrar a cada trimestre as metas
+sem atualização há 90 dias
+[UC-06; D-10];
+stop
+@enduml
