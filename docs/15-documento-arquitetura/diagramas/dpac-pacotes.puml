@@ -1,0 +1,56 @@
+@startuml dpac-pacotes
+' Diagrama de Pacotes (DPac). Item IT-11, seção 5.2.1.
+' Dependências tiradas dos imports do código em prototipo/src/main/java/br/edu/pucgoias/sgc.
+' Seta cheia: usa o serviço do outro pacote. Seta com triângulo aberto: implementa uma interface do outro pacote.
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam packageBackgroundColor #F7F9FB
+skinparam ArrowColor #333333
+top to bottom direction
+
+package "br.edu.pucgoias.sgc" {
+  package "avaliacoes" as avaliacoes {
+  }
+  package "resultados" as resultados {
+  }
+  package "ciclos" as ciclos {
+  }
+  package "competencias" as competencias {
+  }
+  package "privacidade" as privacidade {
+  }
+  package "identidade" as identidade {
+  }
+  package "compartilhado" as compartilhado
+}
+
+resultados --> avaliacoes : <<use>>
+resultados --> ciclos : <<use>>
+resultados --> competencias : <<use>>
+avaliacoes --> ciclos : <<use>>
+avaliacoes --> competencias : <<use>>
+ciclos --> competencias : <<use>>
+
+resultados ..|> privacidade : FonteDadosPessoais
+avaliacoes ..|> privacidade : FonteDadosPessoais
+ciclos ..|> privacidade : ParticipacaoEmCiclo
+ciclos ..|> competencias : ConsultaUsoQuestionario
+avaliacoes ..|> competencias : ConsultaUsoQuestionario
+
+competencias --> identidade : <<use>>
+ciclos --> identidade : <<use>>
+avaliacoes --> identidade : <<use>>
+resultados --> identidade : <<use>>
+privacidade --> identidade : <<use>>
+
+identidade --> compartilhado : <<use>>
+
+note bottom of compartilhado
+  Todos os pacotes usam compartilhado
+  (exceções, auditoria e e-mail);
+  só a seta de identidade aparece.
+end note
+@enduml
