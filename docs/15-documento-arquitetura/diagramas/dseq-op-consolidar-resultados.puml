@@ -1,0 +1,55 @@
+@startuml dseq-op-consolidar-resultados
+' DSeq da operação ConsolidacaoService.consolidarResultados (CO-03; RF-19, pré-condição do UC-04).
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title DSeq de ConsolidacaoService.consolidarResultados(cicloId)
+
+participant ":CicloService\n(encerrar)" as CS0
+box "resultados" #F5F5F5
+  participant ":ConsolidacaoService" as Cons
+  participant "CalculoConsolidacao" as Calc
+  participant ":ResultadoConsolidadoRepository" as RCR
+end box
+box "ciclos, competencias e avaliacoes" #EEF3FA
+  participant ":CicloService" as CS
+  participant ":QuestionarioService" as QS
+  participant ":ConsultaRespostasService" as CRS
+end box
+participant ":ApplicationEventPublisher" as Ev
+
+CS0 -> Cons : aoEncerrar(CicloEncerradoEvento)\n(mesma transação do encerramento)
+activate Cons
+Cons -> Cons : consolidarResultados(cicloId)
+activate Cons
+Cons -> CS : ciclo(cicloId)
+Cons -> Cons : escalas(cicloId)
+activate Cons
+loop cada avaliado do ciclo
+  Cons -> CS : questionarioDoAvaliado(cicloId, avaliadoId)
+  CS --> Cons : questionarioId
+  Cons -> QS : resumo(questionarioId)
+  QS --> Cons : escalaMax
+end
+deactivate Cons
+Cons -> CRS : respostasDoCiclo(cicloId)
+note right of CRS : respostas de escala das\navaliações enviadas, sem autor
+CRS --> Cons : List<RespostaConsolidavel>
+Cons -> Calc : consolidar(notas, escalaDoAvaliado)
+note right of Calc : média por avaliado × competência × grupo,\nsem "não tenho como avaliar",\n2 casas (HALF_UP), nº de avaliações
+Calc --> Cons : List<LinhaConsolidada>
+Cons -> Cons : gravar(cicloId, linhas)
+activate Cons
+Cons -> RCR : apagarDoCiclo(cicloId)
+Cons -> RCR : saveAll(um ResultadoConsolidado por linha)
+deactivate Cons
+Cons --> Cons : quantidade de linhas
+deactivate Cons
+Cons -> Ev : publishEvent(EventoAuditoria\n"RESULTADO_CONSOLIDADO")
+deactivate Cons
+@enduml
