@@ -1,0 +1,48 @@
+' Estilo comum dos DCmp, DSeq entre componentes e DCla (seções 5.3.1 e 5.4.2)
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 10
+skinparam NoteBackgroundColor #FFFBE6
+skinparam NoteBorderColor #B59F3B
+skinparam component {
+  BackgroundColor #EAF1FB
+  BorderColor #2F5597
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+}
+skinparam package {
+  BorderColor #7F7F7F
+  FontStyle bold
+}
+skinparam database {
+  BackgroundColor #F2F2F2
+  BorderColor #595959
+}
+skinparam class {
+  BackgroundColor #F7FAFE
+  BorderColor #2F5597
+  HeaderBackgroundColor #DCE6F4
+  AttributeFontSize 10
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EAF1FB
+  ParticipantBorderColor #2F5597
+  LifeLineBorderColor #8C8C8C
+  ActorBorderColor #2F5597
+  GroupBorderColor #7F7F7F
+  GroupHeaderFontStyle bold
+  MessageAlign left
+}
+skinparam sequenceMessageAlign left
+hide footbox
+skinparam nodesep 25
+skinparam ranksep 45
+skinparam classAttributeIconSize 0
