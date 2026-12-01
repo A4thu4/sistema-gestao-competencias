@@ -1,0 +1,70 @@
+@startuml dcd-dados-4-privacidade-compartilhado
+' DCD, parte 4: pacotes privacidade e compartilhado. Sem operações (ECBD).
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 45
+hide methods
+hide circle
+hide empty members
+
+package "privacidade" {
+  class TermoConsentimento {
+    versao: Texto
+    texto: Texto
+    resumoMudancas: Texto [0..1]
+    vigenteDesde: DataHora
+  }
+  class Aceite {
+    aceitoEm: DataHora
+  }
+  class SolicitacaoTitular {
+    protocolo: Texto
+    tipo: TipoSolicitacao
+    descricao: Texto
+    dadoIncorreto: Texto [0..1]
+    valorCorreto: Texto [0..1]
+    situacao: SituacaoSolicitacao
+    justificativa: Texto [0..1]
+    criadaEm: DataHora
+    concluidaEm: DataHora [0..1]
+  }
+}
+
+package "identidade" #EEEEEE {
+  class Usuario
+}
+
+package "compartilhado" {
+  class RegistroAuditoria {
+    usuario: Texto {e-mail}
+    acao: Texto
+    detalhe: Texto [0..1]
+    motivo: Texto [0..1]
+    ocorridoEm: DataHora
+  }
+  class EmailEnviado {
+    para: Texto
+    assunto: Texto
+    corpo: Texto
+    tipo: Texto
+    criadoEm: DataHora
+  }
+}
+
+Aceite "*" --> "1" Usuario
+Aceite "*" --> "1" TermoConsentimento
+SolicitacaoTitular "*" --> "1" Usuario : titular
+SolicitacaoTitular "*" --> "0..1" Usuario : concluidaPor
+Usuario -[hidden]down- RegistroAuditoria
+RegistroAuditoria -[hidden]right- EmailEnviado
+
+note bottom of RegistroAuditoria
+  Guarda o e-mail, não a associação com
+  Usuario, para seguir legível após uma
+  exclusão de dados (RNF-05).
+end note
+@enduml
