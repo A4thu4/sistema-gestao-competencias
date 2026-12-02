@@ -33,7 +33,7 @@ Conferências mecânicas feitas sobre a branch `entrega/parte-3-completa`. Não 
 | Tabelas do EOBD (seção 5.4.1) existem nas migrações Flyway | Atendido |
 | Citações no texto (`AUTOR (ano)`) estão na lista de referências | Atendido |
 | Blocos `> Dica:` restantes | Nenhum |
-| Marcadores `_PENDENTE_` restantes | Capa (sobrenome de José Eduardo) e Apêndice A (kickoff de 16/11, participantes do grupo da turma, capturas do grupo da equipe e decisão sobre a Tabela A.2) |
+| Marcadores `_PENDENTE_` restantes | Capa (sobrenome de José Eduardo), seção 5.2.2 (captura da TL-03 no celular), referências (Seção B.16) e Apêndice A (kickoff de 16/11, participantes do grupo da turma, capturas do grupo da equipe e decisão sobre a Tabela A.2) |
 
 Fonte: elaborado pelos autores (2026).
 
@@ -90,4 +90,6 @@ Fonte: elaborado pelos autores (2026).
 | Participantes e decisões do kickoff de 16/11, com evidência | [Apêndice A](../15-documento-arquitetura/secoes/07-apendices.md#apêndice-a--registros-de-reuniões-e-comunicações-da-equipe) | Arthur Mamedes Borges |
 | Capturas do grupo da equipe e do grupo da turma, sem telefones, em `docs/anexos/comunicacoes/` | Apêndice A | Todos |
 | Decisão da equipe sobre a Tabela A.2 (atrasos dos milestones 5.1 e 5.2) | Apêndice A | Todos |
+| Captura da TL-03 na largura de celular, para fechar `P-13` (`RNF-07`) | [Seção 5.2.2](../15-documento-arquitetura/secoes/05-2-nivel-containers-cenarios.md) | Rikelmy Andrade |
+| Prompt completo das sessões de 16 e 19/11 com o Claude Code, ou registro de que o texto não foi usado | [Referências](../15-documento-arquitetura/secoes/06-referencias.md) e Apêndice B, Seção B.16 | Arthur Mamedes Borges |
 | Registro da revisão de cada item na Tabela R.2 | Este arquivo | Cada revisor |
