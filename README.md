@@ -62,6 +62,19 @@ Projeto da disciplina Arquitetura e Desenho de Software, PUC Goiás, 2026/2.
 - [BPMN do processo atual](docs/07-bpmn/processo-atual.png) e [dores](docs/07-bpmn/dores.md)
 - [Revisão cruzada e pendências](docs/09-revisao/revisao-cruzada.md)
 
+## Como rodar o protótipo
+
+Pré-requisitos: JDK 21, Maven 3.9 e Docker Desktop. Detalhes, usuários de exemplo e organização do código no [README do protótipo](prototipo/README.md); roteiro da demonstração em [docs/17-prototipo](docs/17-prototipo/README.md#roteiro-cerca-de-15-minutos).
+
+```bash
+cd prototipo
+docker compose up -d      # PostgreSQL 16 em localhost:5432
+mvn verify                # testes automatizados (precisam do banco no ar)
+mvn spring-boot:run       # aplicação em http://localhost:8080
+```
+
+Com o banco vazio, a aplicação carrega a empresa de exemplo (Vértice Software). Usuários: `rh@exemplo.com`, `gestor@exemplo.com`, `colaborador@exemplo.com` e `katia@exemplo.com` (primeiro acesso), todos com a senha `senha123`. Para recomeçar do zero: `docker compose down -v` e `docker compose up -d`.
+
 ## Cronograma
 
 | Marco         | Data  | Entrega                                                                       | Status    |
