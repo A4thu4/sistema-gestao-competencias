@@ -47,6 +47,7 @@ Projeto da disciplina Arquitetura e Desenho de Software, PUC Goiás, 2026/2.
 | Documento de Arquitetura e Desenho Detalhado (Parte III, seções 1 a 5 e C4 adaptado) | [docs/15-documento-arquitetura](docs/15-documento-arquitetura) | Autor e revisor por item, na [tabela de autoria](docs/15-documento-arquitetura/README.md#autoria-e-revisão-dos-itens-de-informação) | #50 a #62, #64, #65, #67, #68 |
 | Casos de uso completos UC-06 a UC-10 e telas TL-06 a TL-10 | [docs/11-casos-de-uso](docs/11-casos-de-uso), [docs/12-prototipos](docs/12-prototipos) | Lorenzo Oliveira Maciel, José Eduardo, Gabriel Araújo Caetano, Arthur Mamedes Borges, Rikelmy Andrade | #69 a #74 |
 | ECBD (DCD e DDC) e EOBD | [seções 5.3.2 e 5.4.1](docs/16-projeto-banco-dados) | José Eduardo, Rikelmy Andrade | #54, #62 |
+| Revisão cruzada da Parte III | [docs/09-revisao/revisao-cruzada-parte3.md](docs/09-revisao/revisao-cruzada-parte3.md) | Revisor de cada item (Tabela 0.1) | #64 |
 | PDF único da Parte III | [docs/impressao](docs/impressao) | Arthur Mamedes Borges | #65 |
 | Protótipo do sistema (código, fora do PDF) | [prototipo](prototipo), [docs/17-prototipo](docs/17-prototipo) | Todos, um pacote por integrante | #55 a #60, #63 |
 
@@ -73,11 +74,11 @@ Projeto da disciplina Arquitetura e Desenho de Software, PUC Goiás, 2026/2.
 | Marco 4.2     | 05/11 | Casos de uso completos (1 por integrante) e resumidos                         | Concluído |
 | Marco 4.3     | 12/11 | Protótipos no Figma, ERS IEEE 830 e matriz vertical/horizontal                | Concluído |
 | Marco 4.4     | 19/11 | Revisão cruzada, versão para impressão e entrega do Marco 4                   | Concluído; envio do link até 19/11 |
-| Marco 5.1     | 23/11 | Seções 1 a 4; DImp, BPMN proposto, DCdu, DPac; UC-06 a UC-10 com telas; DCD | Rascunho completo (30/11), em revisão pelos autores |
-| Marco 5.2     | 29/11 | DCmp, DSeq e DCla por pacote; DDC e EOBD; DSeq de operação e contratos CO-01 a CO-03 | Rascunho completo (30/11), em revisão pelos autores |
-| Marco 5.3     | 02/12 | Revisão cruzada (30/11 e 01/12), Apêndice C, referências, apêndices e PDF | Apêndices, referências e PDF em rascunho; falta a revisão cruzada |
+| Marco 5.1     | 23/11 | Seções 1 a 4; DImp, BPMN proposto, DCdu, DPac; UC-06 a UC-10 com telas; DCD | Concluído (rascunho em 30/11); em revisão cruzada |
+| Marco 5.2     | 29/11 | DCmp, DSeq e DCla por pacote; DDC e EOBD; DSeq de operação e contratos CO-01 a CO-03 | Concluído (rascunho em 30/11); em revisão cruzada |
+| Marco 5.3     | 02/12 | Revisão cruzada (30/11 e 01/12), Apêndice C, referências, apêndices e PDF | Branch de entrega `entrega/parte-3-completa` (02/12); [revisão cruzada](docs/09-revisao/revisao-cruzada-parte3.md) em andamento; PDF gerado de novo |
 | Parte III     | 03/12 | Entrega do PDF impresso; apresentação em 03 e 04/12                            | A fazer   |
-| Protótipo     | a confirmar | Implementação em Spring Boot e roteiro de demonstração                   | A fazer   |
+| Protótipo     | a confirmar | Implementação em Spring Boot e roteiro de demonstração                   | Implementado (UC-01 a UC-10); [roteiro](docs/17-prototipo/README.md) |
 
 ## Convenções
 
