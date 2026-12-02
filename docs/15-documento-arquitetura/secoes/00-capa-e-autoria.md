@@ -66,5 +66,6 @@ Fonte: elaborado pelos autores (2026).
 | 0.1 | 16/11/2026 | Arthur Mamedes Borges | Estrutura inicial |
 | 0.2 | 19/11/2026 | Arthur Mamedes Borges | Estrutura alinhada ao enunciado da Parte III e divisão de autoria e revisão |
 | 0.3 | 30/11/2026 | Gabriel Araújo Caetano | Rascunho completo dos 36 itens para a revisão cruzada, redigido com apoio de IA (Apêndice B, Seções B.10 a B.15) |
+| 0.4 | 02/12/2026 | Arthur Mamedes Borges | Branch de entrega `entrega/parte-3-completa` com o trabalho das branches da Parte III e roteiro da revisão cruzada |
 
 Fonte: elaborado pelos autores (2026).
