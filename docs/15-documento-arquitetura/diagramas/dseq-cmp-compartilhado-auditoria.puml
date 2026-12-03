@@ -1,0 +1,25 @@
+@startuml dseq-cmp-compartilhado-auditoria
+!include _estilo-componentes.iuml
+title DSeq entre componentes: registrar evento no log de auditoria (DA-08)
+autonumber
+participant "Serviço de qualquer pacote\n(ex.: CicloService, ResultadoService)" as SV
+participant "ApplicationEventPublisher\n(Spring)" as EV
+participant "AuditoriaService" as AU
+participant "RegistroAuditoriaRepository" as RAR
+database "PostgreSQL\n(registro_auditoria)" as DB
+actor "RH" as U
+participant "AdministracaoController" as ADC
+
+SV -> EV : publishEvent(EventoAuditoria.de(acao, detalhe, motivo))
+EV -> AU : registrar(evento)  <<@EventListener>>
+opt evento sem usuário
+  AU -> AU : evento.comUsuario(usuário da sessão ou "sistema")
+end
+AU -> RAR : save(new RegistroAuditoria(evento))
+RAR -> DB : insert
+note over SV, AU : Mesma transação do serviço que publicou:\nse a operação falha, o registro também é desfeito.
+U -> ADC : GET /auditoria?usuario=&acao=&de=&ate=
+ADC -> AU : listar(FiltroAuditoria, pagina)
+AU -> RAR : findAll(especificação, página)
+ADC --> U : 200 lista paginada
+@enduml

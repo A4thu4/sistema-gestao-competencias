@@ -1,0 +1,96 @@
+@startuml dcla-resultados-dominio
+!include _estilo-componentes.iuml
+title DCla do pacote resultados: domínio, repositórios e cálculo
+hide empty members
+
+package "dominio" {
+  class ResultadoConsolidado <<Entity>> {
+    - id : Long
+    - cicloId : Long
+    - avaliadoId : Long
+    - competenciaId : Long
+    - grupo : TipoAvaliador
+    - media : BigDecimal
+    - numRespostas : int
+    - escalaMax : short
+  }
+  class MetaDesenvolvimento <<Entity>> {
+    - id : Long
+    - colaboradorId : Long
+    - gestorId : Long
+    - cicloId : Long
+    - competenciaId : Long
+    - descricao : String
+    - acoes : String
+    - prazo : LocalDate
+    - situacao : SituacaoMeta
+    - criadaEm : OffsetDateTime
+    - ultimoLembreteEm : OffsetDateTime
+    + mudarSituacao(nova : SituacaoMeta)
+    + registrarLembrete(quando)
+  }
+  class MetaAtualizacao <<Entity>> {
+    - id : Long
+    - metaId : Long
+    - autorId : Long
+    - situacao : SituacaoMeta
+    - progresso : String
+    - criadaEm : OffsetDateTime
+  }
+  enum SituacaoMeta {
+    NAO_INICIADA
+    EM_ANDAMENTO
+    CONCLUIDA
+    CANCELADA
+  }
+}
+package "repositorio" {
+  interface ResultadoConsolidadoRepository <<JpaRepository>> {
+    + findByCicloIdAndAvaliadoId(cicloId, avaliadoId)
+    + findByCicloIdAndAvaliadoIdIn(cicloId, avaliadoIds)
+    + findByAvaliadoId(avaliadoId)
+    + existsByCicloId(cicloId) : boolean
+    + existsByCicloIdAndAvaliadoId(cicloId, avaliadoId) : boolean
+    + avaliadosComResultado(cicloId) : List<Long>
+    + ciclosDoAvaliado(avaliadoId) : List<Long>
+    + ciclosConsolidados() : List<Long>
+    + apagarDoCiclo(cicloId) : int
+  }
+  interface MetaDesenvolvimentoRepository <<JpaRepository>> {
+    + findByColaboradorIdOrderByPrazoAscIdAsc(colaboradorId)
+    + findByColaboradorIdIn(colaboradorIds)
+    + findBySituacaoIn(situacoes)
+  }
+  interface MetaAtualizacaoRepository <<JpaRepository>> {
+    + findByMetaIdInOrderByCriadaEmDescIdDesc(metaIds)
+  }
+}
+package "servico (regras de cálculo)" {
+  class CalculoConsolidacao {
+    + {static} consolidar(notas, escalaDoAvaliado) : List<LinhaConsolidada>
+  }
+  class RegrasDeExibicao {
+    + {static} exigeMinimo(grupo) : boolean
+    + {static} exibivel(grupo, numRespostas) : boolean
+    + {static} notaFinal(mediasExibiveis) : BigDecimal
+    + {static} media(valores) : BigDecimal
+    + {static} percentualDaEscala(nota, escalaMax) : BigDecimal
+  }
+  class MontagemPainel {
+    + {static} montar(consolidado, nomesCompetencias) : Montagem
+  }
+  class LinhaConsolidada <<record>> {
+    avaliadoId, competenciaId, grupo,
+    media, numRespostas, escalaMax
+  }
+}
+MetaDesenvolvimento --> SituacaoMeta
+MetaAtualizacao --> SituacaoMeta
+MetaDesenvolvimento "1" -- "*" MetaAtualizacao : metaId
+ResultadoConsolidadoRepository ..> ResultadoConsolidado
+MetaDesenvolvimentoRepository ..> MetaDesenvolvimento
+MetaAtualizacaoRepository ..> MetaAtualizacao
+CalculoConsolidacao ..> LinhaConsolidada : produz
+MontagemPainel ..> RegrasDeExibicao
+MontagemPainel ..> LinhaConsolidada
+@enduml

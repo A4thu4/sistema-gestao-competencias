@@ -1,0 +1,60 @@
+@startuml dseq-op-enviar-avaliacao
+' DSeq da operação RespostaService.enviarAvaliacao (CO-02, UC-03 passos 9 e 10).
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title DSeq de RespostaService.enviarAvaliacao(eu, designacaoId)
+
+actor Avaliador
+box "avaliacoes" #F5F5F5
+  participant ":AvaliacoesController" as Ctl
+  participant ":RespostaService" as RS
+  participant ":Verificador" as V
+  participant ":RascunhoRespostaRepository" as RR
+  participant ":AvaliacaoEnviadaRepository" as AR
+  participant ":RespostaRepository" as RespR
+end box
+box "ciclos e competencias" #EEF3FA
+  participant ":CicloService" as CS
+  participant ":QuestionarioService" as QS
+end box
+
+Avaliador -> Ctl : POST /avaliacoes/{id}/enviar\n(confirmado=true)
+activate Ctl
+Ctl -> RS : enviarAvaliacao(eu, designacaoId)
+activate RS
+note right of RS : transação única (@Transactional)
+RS -> CS : designacao(designacaoId)
+CS --> RS : d: DesignacaoResumo
+RS -> RS : doAvaliador(eu, designacaoId)\n[avaliador é o usuário; ciclo começou]
+RS -> CS : aceitaRespostas(cicloId)
+CS --> RS : true
+RS -> QS : detalharPara(questionarioId, relacao)
+QS --> RS : q: QuestionarioCompleto
+RS -> RR : findByDesignacaoId(designacaoId)
+RR --> RS : salvas
+RS -> RS : pendentes(q, atuais)
+alt obrigatória sem resposta (extensão 8a)
+  RS --> Ctl : AvaliacaoComPendenciasException
+  Ctl --> Avaliador : formulário com a lista de pendências
+else completa
+  RS -> V : daDesignacao(designacaoId)
+  V --> RS : verificador (HMAC-SHA256)
+  RS -> AR : save(new AvaliacaoEnviada(cicloId, avaliadoId,\nrelacao, questionarioId, verificador))
+  note right of AR : id = UUID aleatório;\nsem designação, avaliador nem data
+  AR --> RS : a
+  RS -> RespR : saveAll(uma Resposta por pergunta respondida)
+  RS -> RR : deleteAll(salvas)
+  RS -> CS : marcarEnviada(designacaoId)
+  note right of CS : Designacao.situacao = ENVIADA
+  RS --> Ctl
+  deactivate RS
+  Ctl --> Avaliador : 302 redirect /avaliacoes\n"Avaliação enviada"
+end
+deactivate Ctl
+@enduml

@@ -1,0 +1,70 @@
+@startuml dcmp-resultados
+!include _estilo-componentes.iuml
+title DCmp do pacote resultados
+left to right direction
+
+actor "Colaborador, gestor\nou RH" as us
+package "resultados" {
+  package "web" {
+    component "ResultadosController\n/resultados" as RC
+    component "PlanosController\n/planos" as PC
+  }
+  package "servico" {
+    component "ConsolidacaoService" as CS
+    component "ResultadoService" as RS
+    component "PlanoService" as PS
+    component "ExportacaoResultados\n(OpenPDF, Apache POI)" as EX
+    component "RotinaLembreteMetas\n<<@Scheduled>>" as RL
+    component "ResultadoAnteriorDoAvaliado" as RAD
+    component "FonteResultados /\nFontePlano" as FR
+    component "PainelResultados" as PR
+  }
+  package "repositorio" {
+    component "ResultadoConsolidadoRepository" as RCR
+    component "MetaDesenvolvimentoRepository" as MDR
+    component "MetaAtualizacaoRepository" as MAR
+  }
+}
+interface "CicloEncerradoEvento\n(ciclos)" as CEE
+interface "CicloService\n(ciclos)" as ICS
+interface "ConsultaRespostasService\n(avaliacoes)" as ICRS
+interface "ResultadoAnterior\n(avaliacoes)" as IRA
+interface "QuestionarioService\n(competencias)" as IQS
+interface "CompetenciaService\n(competencias)" as ICOS
+interface "UsuarioService\n(identidade)" as IUS
+interface "EmailService\n(compartilhado)" as IES
+interface "FonteDadosPessoais\n(privacidade)" as FDP
+interface "ContribuicaoPainel\n(identidade)" as CP
+database "PostgreSQL\n(resultado_consolidado,\nmeta_desenvolvimento,\nmeta_atualizacao)" as DB
+
+us --> RC : HTTPS
+us --> PC : HTTPS
+RC --> RS
+RC --> CS : recalcular
+PC --> PS
+CS ..> CEE : escuta (aoEncerrar)
+CS ..> ICS
+CS ..> IQS : escala do questionário
+CS ..> ICRS : respostasDoCiclo
+RS ..> ICRS : comentariosVisiveis
+RS ..> ICS
+RS ..> ICOS
+RS ..> IUS
+RS ..> IES : resultado liberado
+RS --> EX : PDF e Excel
+PS --> RS
+PS ..> ICOS
+PS ..> IES : meta e lembretes
+RL --> PS : enviarLembretesTrimestrais
+RAD -- IRA
+RAD --> RS
+FR -- FDP
+PR -- CP
+CS --> RCR
+RS --> RCR
+PS --> MDR
+PS --> MAR
+RCR --> DB
+MDR --> DB
+MAR --> DB
+@enduml

@@ -1,0 +1,53 @@
+@startuml dimp-implantacao
+' Diagrama de Implantação (DImp) do Sistema de Gestão de Competências, com os atores.
+' Item IT-08, seção 5.1.1. Nós tracejados: previstos na implantação, ausentes no protótipo (DA-07).
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam nodeBackgroundColor #F7F9FB
+skinparam artifactBackgroundColor #FFFFFF
+skinparam ArrowColor #333333
+top to bottom direction
+
+actor "RH" as RH
+actor "Gestor" as Gestor
+actor "Colaborador" as Colab
+actor "Avaliador\nexterno" as Externo
+
+node "Dispositivo do usuário\n(computador, tablet ou celular)" as Disp {
+  component "Browser\n(Chrome, Firefox,\nEdge, Safari)" as Browser
+}
+
+node "Servidor web\n<<proxy reverso>>" as Proxy #line.dashed {
+  component "Nginx\n(TLS, arquivos estáticos)" as Nginx
+}
+
+node "Servidor de aplicação" as App {
+  node "JVM 21" as JVM {
+    node "Tomcat embutido\n(Spring Boot 3.5)" as Tomcat {
+      artifact "sgc-0.1.0-SNAPSHOT.jar" as Jar
+    }
+  }
+}
+
+node "Servidor de banco de dados" as BD {
+  node "Contêiner Docker" as Docker {
+    database "PostgreSQL 16\nbanco sgc" as PG
+  }
+}
+
+node "Servidor de e-mail\n<<externo>>" as SMTP #line.dashed
+node "Provedor de identidade\n(SSO) <<externo>>" as IdP #line.dashed
+
+RH --> Browser
+Gestor --> Browser
+Colab --> Browser
+Externo --> Browser : link individual
+
+Browser --> Nginx : HTTPS (TLS 1.2+)
+Nginx --> Tomcat : HTTP :8080
+Jar --> PG : JDBC :5432
+Jar ..> SMTP : SMTP\n(protótipo: caixa de saída)
+Jar ..> IdP : OIDC / SAML\n(fora do protótipo)
+@enduml

@@ -1,0 +1,31 @@
+@startuml dseq-cmp-resultados-liberar
+!include _estilo-componentes.iuml
+title DSeq entre componentes: liberar resultados do ciclo (UC-04)
+autonumber
+actor "RH" as U
+participant "ResultadosController" as RC
+participant "ResultadoService" as RS
+participant "ResultadoConsolidadoRepository" as RCR
+participant "CicloService\n(ciclos)" as CI
+participant "UsuarioService\n(identidade)" as US
+participant "EmailService\n(compartilhado)" as ES
+participant "AuditoriaService\n(compartilhado)" as AU
+
+U -> RC : POST /resultados/{cicloId}/liberar
+RC -> RS : liberar(eu, cicloId)
+RS -> RS : liberarCiclo(cicloId)
+RS -> RCR : existsByCicloId(cicloId)
+alt ainda sem resultado calculado
+  RS --> RC : RegraDeNegocioException
+else há resultado
+  RS -> CI : liberarResultado(cicloId)
+  RS -> RCR : avaliadosComResultado(cicloId)
+  RS -> US : buscarPorIds(ids)
+  loop para cada avaliado
+    RS -> ES : enviar(email, "Seu resultado ... foi liberado")
+  end
+  RS -> AU : publishEvent(RESULTADO_LIBERADO)
+  RS --> RC : quantidade de avisados
+end
+RC --> U : 302 /resultados?ciclo={cicloId} com a mensagem
+@enduml

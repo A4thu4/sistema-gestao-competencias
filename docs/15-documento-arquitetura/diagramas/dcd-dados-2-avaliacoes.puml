@@ -1,0 +1,69 @@
+@startuml dcd-dados-2-avaliacoes
+' DCD, parte 2: pacote avaliacoes. Sem operações (ECBD). Classes de outros pacotes só com o nome.
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 45
+hide methods
+hide circle
+hide empty members
+
+package "avaliacoes" {
+  class RascunhoResposta {
+    nota: Inteiro [0..1]
+    naoAvalia: Lógico
+    texto: Texto [0..1]
+    atualizadoEm: DataHora
+  }
+  class AvaliacaoEnviada {
+    id: UUID aleatório
+    relacao: TipoAvaliador
+    verificador: Texto
+  }
+  class Resposta {
+    nota: Inteiro [0..1]
+    naoAvalia: Lógico
+    texto: Texto [0..1]
+    comentarioOculto: Lógico
+    motivoOcultacao: Texto [0..1]
+  }
+  class Observacao {
+    tipo: TipoObservacao
+    descricao: Texto
+    dataFato: Data
+    criadaEm: DataHora
+  }
+}
+
+package "ciclos" #EEEEEE {
+  class Designacao
+  class Ciclo
+}
+package "competencias" #EEEEEE {
+  class Pergunta
+  class Questionario
+}
+package "identidade" #EEEEEE {
+  class Usuario
+}
+
+Designacao "1" *-- "*" RascunhoResposta
+RascunhoResposta "*" --> "1" Pergunta
+AvaliacaoEnviada "*" --> "1" Ciclo
+AvaliacaoEnviada "*" --> "1" Usuario : avaliado
+AvaliacaoEnviada "*" --> "1" Questionario
+AvaliacaoEnviada "1" *-- "*" Resposta
+Resposta "*" --> "1" Pergunta
+Observacao "*" --> "1" Usuario : gestor
+Observacao "*" --> "1" Usuario : colaborador
+
+note right of AvaliacaoEnviada
+  Sem associação com Designacao nem com
+  o avaliador, e sem data (RNF-01, DA-06).
+  O verificador é um HMAC da designação,
+  usado só na reabertura (UC-09).
+end note
+@enduml

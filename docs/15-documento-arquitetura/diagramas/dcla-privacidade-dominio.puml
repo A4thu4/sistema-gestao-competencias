@@ -1,0 +1,75 @@
+@startuml dcla-privacidade-dominio
+!include _estilo-componentes.iuml
+title DCla do pacote privacidade: domínio e repositórios
+hide empty members
+
+package "dominio" {
+  class TermoConsentimento <<Entity>> {
+    - id : Long
+    - versao : String
+    - texto : String
+    - resumoMudancas : String
+    - vigenteDesde : OffsetDateTime
+  }
+  class Aceite <<Entity>> {
+    - id : Long
+    - usuarioId : Long
+    - aceitoEm : OffsetDateTime
+  }
+  class SolicitacaoTitular <<Entity>> {
+    - id : Long
+    - usuarioId : Long
+    - protocolo : String
+    - tipo : TipoSolicitacao
+    - descricao : String
+    - dadoIncorreto : String
+    - valorCorreto : String
+    - situacao : SituacaoSolicitacao
+    - justificativa : String
+    - criadaEm : OffsetDateTime
+    - concluidaEm : OffsetDateTime
+    - concluidaPor : Long
+    + definirProtocolo(protocolo)
+    + concluir(decisao, justificativa, concluidaPor, quando)
+  }
+  enum TipoSolicitacao {
+    ACESSO
+    CORRECAO
+    EXCLUSAO
+  }
+  enum SituacaoSolicitacao {
+    EM_ANALISE
+    ATENDIDA
+    ATENDIDA_PARCIAL
+    NEGADA
+  }
+  class Protocolo {
+    + {static} formatar(ano, numero) : String
+  }
+}
+package "repositorio" {
+  interface TermoConsentimentoRepository <<JpaRepository>> {
+    + findFirstByOrderByVigenteDesdeDescIdDesc()
+    + findAllByOrderByVigenteDesdeDescIdDesc()
+    + existsByVersaoIgnoreCase(versao) : boolean
+  }
+  interface AceiteRepository <<JpaRepository>> {
+    + existsByUsuarioIdAndTermo_Id(usuarioId, termoId) : boolean
+    + findFirstByUsuarioIdOrderByAceitoEmDescIdDesc(usuarioId)
+    + findByUsuarioIdOrderByAceitoEmDescIdDesc(usuarioId)
+    + findByTermo_Id(termoId)
+  }
+  interface SolicitacaoTitularRepository <<JpaRepository>> {
+    + findByUsuarioIdOrderByCriadaEmDescIdDesc(usuarioId)
+    + findAllByOrderByCriadaEmDescIdDesc()
+    + findBySituacaoOrderByCriadaEmAscIdAsc(situacao)
+    + countBySituacao(situacao) : long
+  }
+}
+Aceite "*" --> "1" TermoConsentimento : termo
+SolicitacaoTitular --> TipoSolicitacao
+SolicitacaoTitular --> SituacaoSolicitacao
+TermoConsentimentoRepository ..> TermoConsentimento
+AceiteRepository ..> Aceite
+SolicitacaoTitularRepository ..> SolicitacaoTitular
+@enduml

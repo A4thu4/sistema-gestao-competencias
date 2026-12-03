@@ -1,0 +1,60 @@
+@startuml dseq-ciclo-requisicao
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 220
+skinparam ParticipantPadding 6
+skinparam BoxPadding 6
+hide footbox
+
+title Ciclo completo de uma requisição: envio de uma avaliação (UC-03)
+
+actor "Avaliador" as U
+participant "Browser" as B
+participant "DNS" as DNS
+participant "Proxy reverso\n(Nginx)" as P
+box "Servidor de aplicação (Tomcat embutido no Spring Boot)" #F4F6F8
+  participant "Filtros do\nSpring Security" as F
+  participant "DispatcherServlet\n+ BarreiraDoTermo" as D
+  participant "AvaliacoesController" as C
+  participant "RespostaService" as S
+  participant "Thymeleaf" as T
+end box
+database "PostgreSQL 16" as DB
+
+U -> B : clica em "Sim, enviar"
+== 1. Resolução do nome ==
+B -> DNS : consulta o nome do host
+DNS --> B : endereço IP
+== 2. Conexão ==
+B -> P : conexão TCP (porta 443) e negociação TLS 1.2+
+== 3. Envio da requisição ==
+B -> P : POST /avaliacoes/{id}/enviar\nCookie: JSESSIONID\ncorpo: _csrf, nota_<pergunta>, texto_<pergunta>, confirmado=true
+P -> F : encaminha em HTTP
+== 4. Processamento no servidor ==
+F -> F : acha a sessão pelo JSESSIONID,\nconfere autenticação e token CSRF
+F -> D : requisição autorizada
+D -> D : termo aceito? escolhe o handler
+D -> C : enviar(eu, id, parâmetros)
+C -> S : salvarTodas(...) e enviarAvaliacao(eu, id)
+S -> DB : grava avaliacao_enviada e resposta,\napaga rascunho, marca designação (1 transação)
+DB --> S : commit
+S --> C : ok
+== 5. Resposta ==
+C --> B : 302 Found\nLocation: /avaliacoes (mensagem flash na sessão)
+B -> P : GET /avaliacoes
+P -> F
+F -> D
+D -> C : lista(eu)
+C -> S : minhas(eu)
+S -> DB : SELECT das designações do usuário
+DB --> S : linhas
+C -> T : modelo + "avaliacoes/lista"
+T --> C : HTML
+C --> B : 200 OK, Content-Type: text/html
+== 6. Renderização no cliente ==
+B -> B : monta o DOM, pede CSS e JS\n(Bootstrap, app.css) e aplica os estilos
+B --> U : lista "Minhas avaliações"\ncom "Avaliação enviada"
+@enduml

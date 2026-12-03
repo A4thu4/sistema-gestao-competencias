@@ -1,0 +1,117 @@
+@startuml dcd-dados-1-estrutura-ciclos
+' DCD, parte 1: pacotes identidade, competencias e ciclos. Sem operações (ECBD).
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 50
+hide methods
+hide circle
+hide empty members
+
+package "identidade" {
+  class Cargo {
+    nome: Texto
+  }
+  class Usuario {
+    nome: Texto
+    email: Texto
+    senhaHash: Texto
+    perfil: Perfil
+    area: Texto
+    ativo: Lógico
+    criadoEm: DataHora
+  }
+}
+
+package "competencias" {
+  class Competencia {
+    nome: Texto
+    descricao: Texto
+    tipo: TipoCompetencia
+    ativa: Lógico
+  }
+  class Questionario {
+    nome: Texto
+    escalaMax: Inteiro {5 ou 10}
+    situacao: SituacaoQuestionario
+    modelo: Lógico
+    criadoEm: DataHora
+    publicadoEm: DataHora [0..1]
+  }
+  class CompetenciaNoQuestionario {
+    ordem: Inteiro
+  }
+  class Pergunta {
+    texto: Texto
+    tipo: TipoPergunta
+    obrigatoria: Lógico
+    ordem: Inteiro
+    paraChefe: Lógico
+    paraAuto: Lógico
+    paraPar: Lógico
+    paraSubordinado: Lógico
+    paraExterno: Lógico
+  }
+  class NivelEscala {
+    valor: Inteiro
+    descricao: Texto
+  }
+}
+
+package "ciclos" {
+  class Ciclo {
+    nome: Texto
+    tipoChefe: Lógico
+    tipoAuto: Lógico
+    tipoPares: Lógico
+    tipoSubordinados: Lógico
+    dataAbertura: Data
+    dataEncerramento: Data
+    situacao: SituacaoCiclo
+    resultadoLiberado: Lógico
+    liberadoEm: DataHora [0..1]
+    abertoEm: DataHora [0..1]
+    encerradoEm: DataHora [0..1]
+    criadoEm: DataHora
+  }
+  class AvaliadorExterno {
+    nome: Texto
+    email: Texto
+  }
+  class Designacao {
+    relacao: TipoAvaliador
+    situacao: SituacaoDesignacao
+    token: Texto [0..1]
+    conviteEnviadoEm: DataHora [0..1]
+    ultimoLembreteEm: DataHora [0..1]
+  }
+}
+
+Usuario "*" -up-> "1" Cargo : ocupa
+Usuario "*" --> "0..1" Usuario : gestor
+Cargo "*" -- "*" Competencia : competências padrão\n(CargoCompetencia)
+Questionario "*" --> "0..1" Cargo : é do cargo
+Questionario "*" --> "0..1" Questionario : origem
+Questionario "*" -- "*" Competencia
+(Questionario, Competencia) .. CompetenciaNoQuestionario
+Questionario "1" *-- "*" Pergunta
+Questionario "1" *-- "*" NivelEscala
+Pergunta "*" --> "1" Competencia : mede
+
+Ciclo "*" --> "*" Usuario : avaliados\n{com o cargo da escolha}
+Ciclo "*" --> "1..*" Questionario : questionarioPorCargo\n{um por cargo avaliado}
+Ciclo "1" *-- "*" AvaliadorExterno
+Ciclo "1" *-- "*" Designacao
+Designacao "*" --> "1" Usuario : avaliado
+Designacao "*" --> "0..1" Usuario : avaliador
+Designacao "*" --> "0..1" AvaliadorExterno : avaliador externo
+
+note right of Designacao
+  Tem avaliador interno ou externo, nunca os dois.
+  Guarda só o andamento: a avaliação enviada
+  não aponta para a designação (RNF-01, DA-06).
+end note
+@enduml

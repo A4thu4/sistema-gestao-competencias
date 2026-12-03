@@ -1,0 +1,68 @@
+@startuml dseq-op-agendar
+' DSeq da operação MontagemCicloService.agendar (CO-01, UC-02 passos 12 a 14).
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title DSeq de MontagemCicloService.agendar(cicloId)
+
+actor RH
+box "ciclos" #F5F5F5
+  participant ":CiclosController" as Ctl
+  participant ":MontagemCicloService" as Mont
+  participant ":CicloService" as CS
+  participant "c:Ciclo" as C
+  participant ":ConviteService" as Conv
+  participant ":DesignacaoRepository" as DR
+  participant "d:Designacao" as D
+end box
+box "compartilhado" #EEF3FA
+  participant ":ApplicationEventPublisher" as Ev
+  participant ":EmailService" as Mail
+end box
+
+RH -> Ctl : POST /ciclos/{id}/agendar
+activate Ctl
+Ctl -> Mont : agendar(cicloId)
+activate Mont
+note right of Mont : transação única (@Transactional)
+Mont -> CS : entidade(cicloId)
+CS --> Mont : c
+Mont -> C : exigirEditavel()
+Mont -> Mont : errosDosDados(dados, hoje)\nmontagem(cicloId).verificacao().pendencias()
+alt há pendências (extensão 10b)
+  Mont --> Ctl : CicloComPendenciasException(pendencias)
+  Ctl --> RH : resumo com as pendências
+else sem pendências
+  Mont -> C : agendar()
+  note right of C : situacao = AGENDADO
+  Mont -> Ev : publishEvent(EventoAuditoria "CICLO_AGENDADO")
+  opt dataAbertura <= hoje (extensão 13a)
+    Mont -> CS : abrir(cicloId, false)
+    activate CS
+    CS -> C : abrir()
+    note right of C : situacao = ABERTO\nabertoEm = agora
+    CS -> Ev : publishEvent(EventoAuditoria "CICLO_ABERTO")
+    CS -> Conv : enviarConvitesPendentes(c)
+    activate Conv
+    Conv -> DR : findByCicloIdAndConviteEnviadoEmIsNullOrderById(cicloId)
+    DR --> Conv : pendentes
+    loop um e-mail por avaliador interno e um por externo
+      Conv -> Mail : enviar(para, assunto, corpo, "CONVITE")
+      Conv -> D : registrarConvite(agora)
+    end
+    Conv --> CS : ResultadoEnvio(enviados, falhas, 0)
+    deactivate Conv
+    CS --> Mont : ResultadoEnvio
+    deactivate CS
+  end
+  Mont --> Ctl : ResultadoAgendamento(abriu, abertura, envio)
+  deactivate Mont
+  Ctl --> RH : 302 redirect para o ciclo, com a confirmação
+end
+deactivate Ctl
+@enduml

@@ -1,0 +1,108 @@
+@startuml dcla-ciclos-dominio
+!include _estilo-componentes.iuml
+title DCla do pacote ciclos: domínio e repositórios
+hide empty members
+
+package "dominio" {
+  class Ciclo <<Entity>> {
+    - id : Long
+    - nome : String
+    - tipoChefe : boolean
+    - tipoAuto : boolean
+    - tipoPares : boolean
+    - tipoSubordinados : boolean
+    - dataAbertura : LocalDate
+    - dataEncerramento : LocalDate
+    - situacao : SituacaoCiclo
+    - resultadoLiberado : boolean
+    - liberadoEm : OffsetDateTime
+    - abertoEm : OffsetDateTime
+    - encerradoEm : OffsetDateTime
+    - criadoEm : OffsetDateTime
+    - avaliados : Map<Long, Long>  {avaliadoId → cargoId}
+    - questionarioPorCargo : Map<Long, Long>  {cargoId → questionarioId}
+    + alterarDados(nome, tipos, abertura, encerramento)
+    + tipos() : Set<TipoAvaliador>
+    + retirarTipo(tipo)
+    + exigirEditavel()
+    + voltarARascunho() : boolean
+    + agendar()
+    + abrir()
+    + encerrar()
+    + alterarEncerramento(novaData)
+    + liberarResultado()
+    + incluirAvaliado(avaliadoId, cargoId)
+    + removerAvaliado(avaliadoId)
+    + avalia(pessoaId) : boolean
+    + definirQuestionario(cargoId, questionarioId)
+    + questionarioDo(avaliadoId) : Long
+    + limparQuestionariosSemAvaliados()
+  }
+  class Designacao <<Entity>> {
+    - id : Long
+    - cicloId : Long
+    - avaliadoId : Long
+    - avaliadorId : Long
+    - avaliadorExternoId : Long
+    - relacao : TipoAvaliador
+    - situacao : SituacaoDesignacao
+    - token : String
+    - conviteEnviadoEm : OffsetDateTime
+    - ultimoLembreteEm : OffsetDateTime
+    + {static} interna(cicloId, avaliadoId, avaliadorId, relacao) : Designacao
+    + {static} externa(cicloId, avaliadoId, externoId, token) : Designacao
+    + marcarEmPreenchimento()
+    + marcarEnviada()
+    + reabrir()
+    + registrarConvite(quando)
+    + registrarLembrete(quando)
+  }
+  class AvaliadorExterno <<Entity>> {
+    - id : Long
+    - cicloId : Long
+    - nome : String
+    - email : String
+  }
+  enum SituacaoCiclo {
+    RASCUNHO
+    AGENDADO
+    ABERTO
+    ENCERRADO
+  }
+  enum SituacaoDesignacao {
+    NAO_INICIADA
+    EM_PREENCHIMENTO
+    ENVIADA
+  }
+}
+package "repositorio" {
+  interface CicloRepository <<JpaRepository>> {
+    + findAllByOrderByDataAberturaDescIdDesc()
+    + findBySituacaoOrderByDataAberturaDescIdDesc(situacao)
+    + findBySituacaoInOrderByDataAberturaDescIdDesc(situacoes)
+    + findBySituacaoAndDataAberturaLessThanEqual(situacao, data)
+    + findBySituacaoAndDataEncerramentoBefore(situacao, data)
+    + nomesQueUsamQuestionario(questionarioId) : List<String>
+  }
+  interface DesignacaoRepository <<JpaRepository>> {
+    + findByCicloIdOrderById(cicloId)
+    + findByCicloIdAndAvaliadoIdOrderById(cicloId, avaliadoId)
+    + findByCicloIdAndConviteEnviadoEmIsNullOrderById(cicloId)
+    + findByToken(token) : Optional<Designacao>
+    + countByCicloId(cicloId) : long
+    + doAvaliadorNosCiclos(pessoaId, situacoes)
+    + participaDeCiclo(pessoaId, situacao) : boolean
+  }
+  interface AvaliadorExternoRepository <<JpaRepository>> {
+    + findByCicloId(cicloId) : List<AvaliadorExterno>
+  }
+}
+Ciclo --> SituacaoCiclo
+Designacao --> SituacaoDesignacao
+Designacao "*" ..> "1" Ciclo : cicloId
+Designacao "*" ..> "0..1" AvaliadorExterno : avaliadorExternoId
+AvaliadorExterno "*" ..> "1" Ciclo : cicloId
+CicloRepository ..> Ciclo
+DesignacaoRepository ..> Designacao
+AvaliadorExternoRepository ..> AvaliadorExterno
+@enduml

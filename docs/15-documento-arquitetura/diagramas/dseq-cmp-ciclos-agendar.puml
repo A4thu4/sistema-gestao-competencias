@@ -1,0 +1,41 @@
+@startuml dseq-cmp-ciclos-agendar
+!include _estilo-componentes.iuml
+title DSeq entre componentes: agendar e abrir ciclo (UC-02)
+autonumber
+actor "RH" as U
+participant "CiclosController" as CC
+participant "MontagemCicloService" as MCS
+participant "CicloService" as CS
+participant "ConviteService" as CVS
+participant "DesignacaoRepository" as DR
+participant "EmailService\n(compartilhado)" as ES
+participant "AuditoriaService\n(compartilhado)" as AU
+
+U -> CC : POST /ciclos/{id}/agendar
+CC -> MCS : agendar(id)
+MCS -> MCS : errosDosDados(...) e montagem(id).verificacao()
+alt há pendências
+  MCS --> CC : CicloComPendenciasException(pendencias)
+  CC --> U : 302 /ciclos/{id} com as pendências
+else verificação ok
+  MCS -> MCS : ciclo.agendar()
+  MCS -> AU : publishEvent(CICLO_AGENDADO)
+  opt data de abertura é hoje ou já passou
+    MCS -> CS : abrir(id, false)
+    CS -> CS : ciclo.abrir()
+    CS -> AU : publishEvent(CICLO_ABERTO)
+    CS -> CVS : enviarConvitesPendentes(ciclo)
+    CVS -> DR : findByCicloIdAndConviteEnviadoEmIsNullOrderById(id)
+    DR --> CVS : designações sem convite
+    loop para cada avaliador
+      CVS -> ES : enviar(email, assunto, corpo com link, tipo)
+      CVS -> CVS : designacao.registrarConvite(agora)
+    end
+    CVS --> CS : ResultadoEnvio(enviados, falhas)
+    CS --> MCS : ResultadoEnvio
+  end
+  MCS --> CC : ResultadoAgendamento
+  CC --> U : 302 /ciclos/{id} ("Ciclo agendado" ou "Ciclo aberto")
+end
+note over CS : Se a abertura é futura, a RotinaDosCiclos\nchama CicloService.abrir(id, false) na data.
+@enduml

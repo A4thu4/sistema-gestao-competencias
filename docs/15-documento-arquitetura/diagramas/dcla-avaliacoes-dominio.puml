@@ -1,0 +1,89 @@
+@startuml dcla-avaliacoes-dominio
+!include _estilo-componentes.iuml
+title DCla do pacote avaliacoes: domínio e repositórios
+hide empty members
+
+package "dominio" {
+  class RascunhoResposta <<Entity>> {
+    - id : Long
+    - designacaoId : Long
+    - perguntaId : Long
+    - nota : Short
+    - naoAvalia : boolean
+    - texto : String
+    - atualizadoEm : OffsetDateTime
+    + preencher(nota, naoAvalia, texto, quando)
+  }
+  class AvaliacaoEnviada <<Entity>> {
+    - id : UUID
+    - cicloId : Long
+    - avaliadoId : Long
+    - relacao : TipoAvaliador
+    - questionarioId : Long
+    - verificador : String
+    + AvaliacaoEnviada(cicloId, avaliadoId, relacao,\n  questionarioId, verificador)
+  }
+  class Resposta <<Entity>> {
+    - id : Long
+    - avaliacaoEnviadaId : UUID
+    - perguntaId : Long
+    - nota : Short
+    - naoAvalia : boolean
+    - texto : String
+    - comentarioOculto : boolean
+    - motivoOcultacao : String
+    + ocultar(motivo)
+    + exibir()
+  }
+  class Observacao <<Entity>> {
+    - id : Long
+    - gestorId : Long
+    - colaboradorId : Long
+    - tipo : TipoObservacao
+    - descricao : String
+    - dataFato : LocalDate
+    - criadaEm : OffsetDateTime
+    + alterar(tipo, descricao, dataFato)
+    + registradaPor(usuarioId) : boolean
+  }
+  enum TipoObservacao {
+    POSITIVO
+    MELHORIA
+  }
+}
+package "repositorio" {
+  interface RascunhoRespostaRepository <<JpaRepository>> {
+    + findByDesignacaoId(designacaoId)
+    + findByDesignacaoIdAndPerguntaId(designacaoId, perguntaId)
+    + existsByPerguntaIdIn(perguntaIds) : boolean
+  }
+  interface AvaliacaoEnviadaRepository <<JpaRepository>> {
+    + findByCicloId(cicloId)
+    + findByCicloIdAndAvaliadoId(cicloId, avaliadoId)
+    + countByCicloIdAndAvaliadoIdAndRelacao(cicloId, avaliadoId, relacao) : long
+    + findByVerificador(verificador) : Optional<AvaliacaoEnviada>
+    + existsByQuestionarioId(questionarioId) : boolean
+  }
+  interface RespostaRepository <<JpaRepository>> {
+    + findByAvaliacaoEnviadaId(id)
+    + findByAvaliacaoEnviadaIdIn(ids)
+  }
+  interface ObservacaoRepository <<JpaRepository>> {
+    + findByColaboradorIdOrderByDataFatoDescCriadaEmDesc(colaboradorId)
+    + findByColaboradorIdAndDataFatoBetween...(colaboradorId, inicio, fim)
+    + findByColaboradorIdIn(colaboradorIds)
+  }
+}
+AvaliacaoEnviada "1" -- "*" Resposta : avaliacaoEnviadaId
+Observacao --> TipoObservacao
+RascunhoRespostaRepository ..> RascunhoResposta
+AvaliacaoEnviadaRepository ..> AvaliacaoEnviada
+RespostaRepository ..> Resposta
+ObservacaoRepository ..> Observacao
+note bottom of AvaliacaoEnviada
+  Sem avaliador, sem designação e sem data (DA-06).
+  verificador = HMAC-SHA256(chave, designacaoId):
+  só quem tem a chave liga a avaliação à designação
+  (usado na reabertura, UC-09).
+end note
+@enduml
