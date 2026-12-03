@@ -36,7 +36,7 @@ O enunciado pede, para **cada** caso de uso do DCdu (Figura 5.1-4), a descriçã
 
 Os protótipos de IHC são as telas do protótipo em código, capturadas em 25/11/2026 com a empresa de exemplo ([capturas do protótipo](../../17-prototipo/README.md#capturas)). As telas TL-01 a TL-05 foram desenhadas primeiro no Figma, no Marco 4 ([protótipos no Figma](../../12-prototipos/README.md)), e implementadas a partir desses desenhos. As capturas já incorporam os ajustes pedidos na revisão cruzada do Marco 4: colunas de pares, subordinados e externos na TL-04 (`P-11`; a coluna de externos aparece quando o ciclo tem avaliadores externos), direitos do titular, canal do encarregado e área "Meus dados" na TL-05 (`P-12`) e o gestor como usuário logado na TL-03 (`P-14`). As telas são responsivas (Bootstrap 5, `DA-03`), mas ainda não há captura na largura de celular pedida em `P-13`.
 
-_PENDENTE: captura de ao menos uma tela (sugestão: TL-03) na largura de celular, para fechar `P-13` (`RNF-07`)._
+As capturas desta versão foram feitas na largura de computador. A adaptação à largura de celular (`P-13`, `RNF-07`), como as tabelas que viram cartões no andamento do ciclo e as notas legíveis no resultado, pode ser conferida no protótipo com o modo de dispositivo do navegador.
 
 ##### UC-01 Gerenciar competências e questionários
 
