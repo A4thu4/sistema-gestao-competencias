@@ -64,7 +64,27 @@ Projeto da disciplina Arquitetura e Desenho de Software, PUC Goiás, 2026/2.
 
 ## Como rodar o protótipo
 
-Pré-requisitos: JDK 21, Maven 3.9 e Docker Desktop. Detalhes, usuários de exemplo e organização do código no [README do protótipo](prototipo/README.md); roteiro da demonstração em [docs/17-prototipo](docs/17-prototipo/README.md#roteiro-cerca-de-15-minutos).
+Pré-requisitos: JDK 21, Maven 3.9 (ou o Maven embutido do IntelliJ) e Docker Desktop. Detalhes e organização do código no [README do protótipo](prototipo/README.md); roteiro da demonstração em [docs/17-prototipo](docs/17-prototipo/README.md#roteiro-cerca-de-15-minutos).
+
+### Clonar sem pesar
+
+A maior parte do tamanho vem dos PDFs de `docs/impressao`. Escolha o clone conforme o uso:
+
+| Uso | Comando | Download | Em disco |
+|-----|---------|----------|----------|
+| Rodar ou apresentar, sem histórico | `git clone --depth 1 https://github.com/A4thu4/sistema-gestao-competencias` | ~30 MB | ~70 MB |
+| Com o histórico completo (versões antigas dos arquivos só baixadas quando pedidas) | `git clone --filter=blob:none https://github.com/A4thu4/sistema-gestao-competencias` | ~30 MB | ~70 MB |
+| Só o protótipo, sem a pasta `docs` | comandos abaixo | ~1 MB | ~3 MB |
+
+```powershell
+git clone --depth 1 --filter=blob:none --sparse https://github.com/A4thu4/sistema-gestao-competencias
+cd sistema-gestao-competencias
+git sparse-checkout set prototipo
+```
+
+Os três permitem editar, commitar e dar push normalmente.
+
+### Pelo terminal
 
 ```bash
 cd prototipo
@@ -73,7 +93,25 @@ mvn verify                # testes automatizados (precisam do banco no ar)
 mvn spring-boot:run       # aplicação em http://localhost:8080
 ```
 
-Com o banco vazio, a aplicação carrega a empresa de exemplo (Vértice Software). Usuários: `rh@exemplo.com`, `gestor@exemplo.com`, `colaborador@exemplo.com` e `katia@exemplo.com` (primeiro acesso), todos com a senha `senha123`. Para recomeçar do zero: `docker compose down -v` e `docker compose up -d`.
+### Pelo IntelliJ IDEA
+
+Funciona na versão Community. O projeto não usa Lombok.
+
+1. **Abrir:** File → Open → pasta `prototipo` (onde está o `pom.xml`, não a raiz do repositório) → Trust Project. O IntelliJ importa o Maven e baixa as dependências na primeira vez.
+2. **JDK 21:** File → Project Structure → Project → SDK. Se não houver, Add SDK → Download JDK → versão 21 (por exemplo, Eclipse Temurin).
+3. **Banco:** com o Docker Desktop aberto, rodar `docker compose up -d` no terminal do IntelliJ (Alt+F12). Sem Docker, instalar o PostgreSQL 16 e criar o banco `sgc` com usuário `sgc` e senha `sgc` na porta 5432, como no `application.yml`.
+4. **Rodar:** abrir `src/main/java/br/edu/pucgoias/sgc/SgcApplication.java` e clicar no ▶ ao lado do `main`. Depois de "Started SgcApplication" no console, acessar http://localhost:8080.
+5. **Testes:** aba Maven → Lifecycle → `verify`, ou botão direito em `src/test/java` → Run 'All Tests', com o banco no ar.
+
+Problemas comuns:
+
+- **Erro de conexão na porta 5432:** o banco não subiu, ou outro PostgreSQL instalado já ocupa a porta.
+- **Acentos trocados no console:** Settings → Editor → File Encodings, tudo em UTF-8.
+- **Alterou uma tela:** com o `devtools`, Build → Recompile (Ctrl+F9) recarrega a aplicação sem parar.
+
+### Usuários de exemplo
+
+Com o banco vazio, a aplicação carrega a empresa de exemplo (Vértice Software) pelas migrações Flyway. Usuários: `rh@exemplo.com`, `gestor@exemplo.com`, `colaborador@exemplo.com` e `katia@exemplo.com` (primeiro acesso), todos com a senha `senha123`. Para recomeçar do zero: `docker compose down -v` e `docker compose up -d`.
 
 ## Cronograma
 
