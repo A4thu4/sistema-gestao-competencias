@@ -34,9 +34,7 @@ Fonte: elaborado pelos autores (2026), a partir do código do protótipo.
 
 O enunciado pede, para **cada** caso de uso do DCdu (Figura 5.1-4), a descrição completa (LARMAN, 2007, cap. 6) e o protótipo de IHC (PIhc). As descrições ficam em [`docs/11-casos-de-uso`](../../11-casos-de-uso) e são inseridas aqui pelo gerador do PDF.
 
-Os protótipos de IHC são as telas do protótipo em código, capturadas em 25/11/2026 com a empresa de exemplo ([capturas do protótipo](../../17-prototipo/README.md#capturas)). As telas TL-01 a TL-05 foram desenhadas primeiro no Figma, no Marco 4 ([protótipos no Figma](../../12-prototipos/README.md)), e implementadas a partir desses desenhos. As capturas já incorporam os ajustes pedidos na revisão cruzada do Marco 4: colunas de pares, subordinados e externos na TL-04 (`P-11`; a coluna de externos aparece quando o ciclo tem avaliadores externos), direitos do titular, canal do encarregado e área "Meus dados" na TL-05 (`P-12`) e o gestor como usuário logado na TL-03 (`P-14`). As telas são responsivas (Bootstrap 5, `DA-03`), mas ainda não há captura na largura de celular pedida em `P-13`.
-
-_PENDENTE: captura de ao menos uma tela (sugestão: TL-03) na largura de celular, para fechar `P-13` (`RNF-07`)._
+Os protótipos de IHC são as telas do protótipo em código, capturadas em 25/11/2026 com a empresa de exemplo (a captura na largura de celular, em 30/11/2026) ([capturas do protótipo](../../17-prototipo/README.md#capturas)). As telas TL-01 a TL-05 foram desenhadas primeiro no Figma, no Marco 4 ([protótipos no Figma](../../12-prototipos/README.md)), e implementadas a partir desses desenhos. As capturas já incorporam os ajustes pedidos na revisão cruzada do Marco 4: colunas de pares, subordinados e externos na TL-04 (`P-11`; a coluna de externos aparece quando o ciclo tem avaliadores externos), direitos do titular, canal do encarregado e área "Meus dados" na TL-05 (`P-12`) e o gestor como usuário logado na TL-03 (`P-14`). As telas são responsivas (Bootstrap 5, `DA-03`); a Figura 5.2-5 mostra a TL-03 na largura de celular, o que fecha `P-13` (`RNF-07`).
 
 ##### UC-01 Gerenciar competências e questionários
 
@@ -74,13 +72,19 @@ Autor: Gabriel Araújo Caetano · Revisor: José Eduardo · Protótipo: Rikelmy 
 
 Fonte: elaborado pelos autores (2026), captura do protótipo em código.
 
+**Figura 5.2-5 — PIhc TL-03 Responder avaliação na largura de celular**
+
+![TL-03 no celular](../../17-prototipo/telas/TL-03-responder-avaliacao-celular.png)
+
+Fonte: elaborado pelos autores (2026), captura do protótipo em código na largura de celular.
+
 ##### UC-04 Consultar resultados da avaliação
 
 Autor: Lorenzo Oliveira Maciel · Revisor: Arthur Mamedes Borges · Protótipo: Rikelmy Andrade (revisor: Arthur Mamedes Borges)
 
 <!-- incluir: ../../11-casos-de-uso/UC-04-consultar-resultados.md -->
 
-**Figura 5.2-5 — PIhc TL-04 Consultar resultados**
+**Figura 5.2-6 — PIhc TL-04 Consultar resultados**
 
 ![TL-04](../../17-prototipo/telas/TL-04-consultar-resultados.png)
 
@@ -92,7 +96,7 @@ Autor: Arthur Mamedes Borges · Revisor: Lorenzo Oliveira Maciel · Protótipo: 
 
 <!-- incluir: ../../11-casos-de-uso/UC-05-gerenciar-consentimento.md -->
 
-**Figura 5.2-6 — PIhc TL-05 Gerenciar consentimento**
+**Figura 5.2-7 — PIhc TL-05 Gerenciar consentimento**
 
 ![TL-05](../../17-prototipo/telas/TL-05-gerenciar-consentimento.png)
 
@@ -104,7 +108,7 @@ Autor: Lorenzo Oliveira Maciel · Revisor: Rikelmy Andrade · Issue: #69
 
 <!-- incluir: ../../11-casos-de-uso/UC-06-gerenciar-plano-desenvolvimento.md -->
 
-**Figura 5.2-7 — PIhc TL-06 Gerenciar plano de desenvolvimento**
+**Figura 5.2-8 — PIhc TL-06 Gerenciar plano de desenvolvimento**
 
 ![TL-06](../../17-prototipo/telas/TL-06-plano-desenvolvimento.png)
 
@@ -116,7 +120,7 @@ Autor: José Eduardo · Revisor: Lorenzo Oliveira Maciel · Issue: #70
 
 <!-- incluir: ../../11-casos-de-uso/UC-07-acompanhar-andamento-ciclo.md -->
 
-**Figura 5.2-8 — PIhc TL-07 Acompanhar andamento do ciclo**
+**Figura 5.2-9 — PIhc TL-07 Acompanhar andamento do ciclo**
 
 ![TL-07](../../17-prototipo/telas/TL-07-andamento-ciclo.png)
 
@@ -128,7 +132,7 @@ Autor: Gabriel Araújo Caetano · Revisor: Arthur Mamedes Borges · Issue: #71
 
 <!-- incluir: ../../11-casos-de-uso/UC-08-registrar-observacoes.md -->
 
-**Figura 5.2-9 — PIhc TL-08 Registrar observações**
+**Figura 5.2-10 — PIhc TL-08 Registrar observações**
 
 ![TL-08](../../17-prototipo/telas/TL-08-observacoes.png)
 
@@ -140,7 +144,7 @@ Autor: Arthur Mamedes Borges · Revisor: José Eduardo · Issue: #72
 
 <!-- incluir: ../../11-casos-de-uso/UC-09-reabrir-avaliacao-moderar-comentarios.md -->
 
-**Figura 5.2-10 — PIhc TL-09 Reabrir avaliação e moderar comentários**
+**Figura 5.2-11 — PIhc TL-09 Reabrir avaliação e moderar comentários**
 
 ![TL-09](../../17-prototipo/telas/TL-09-reabrir-moderar.png)
 
@@ -152,7 +156,7 @@ Autor: Rikelmy Andrade · Revisor: Gabriel Araújo Caetano · Issue: #73
 
 <!-- incluir: ../../11-casos-de-uso/UC-10-autenticar-se.md -->
 
-**Figura 5.2-11 — PIhc TL-10 Autenticar-se**
+**Figura 5.2-12 — PIhc TL-10 Autenticar-se**
 
 ![TL-10](../../17-prototipo/telas/TL-10-autenticar-se.png)
 
