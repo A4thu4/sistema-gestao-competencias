@@ -125,9 +125,9 @@ Com o banco vazio, a aplicação carrega a empresa de exemplo (Vértice Software
 | Marco 4.2     | 05/11 | Casos de uso completos (1 por integrante) e resumidos                         | Concluído |
 | Marco 4.3     | 12/11 | Protótipos no Figma, ERS IEEE 830 e matriz vertical/horizontal                | Concluído |
 | Marco 4.4     | 19/11 | Revisão cruzada, versão para impressão e entrega do Marco 4                   | Concluído; envio do link até 19/11 |
-| Marco 5.1     | 23/11 | Seções 1 a 4; DImp, BPMN proposto, DCdu, DPac; UC-06 a UC-10 com telas; DCD | Concluído (rascunho em 30/11); em revisão cruzada |
-| Marco 5.2     | 29/11 | DCmp, DSeq e DCla por pacote; DDC e EOBD; DSeq de operação e contratos CO-01 a CO-03 | Concluído (rascunho em 30/11); em revisão cruzada |
-| Marco 5.3     | 02/12 | Revisão cruzada (30/11 e 01/12), Apêndice C, referências, apêndices e PDF | Branch de entrega `entrega/parte-3-completa` (02/12); [revisão cruzada](docs/09-revisao/revisao-cruzada-parte3.md) em andamento; PDF gerado de novo |
+| Marco 5.1     | 23/11 | Seções 1 a 4; DImp, BPMN proposto, DCdu, DPac; UC-06 a UC-10 com telas; DCD | Concluído; revisado (03/12) |
+| Marco 5.2     | 29/11 | DCmp, DSeq e DCla por pacote; DDC e EOBD; DSeq de operação e contratos CO-01 a CO-03 | Concluído; revisado (03/12) |
+| Marco 5.3     | 02/12 | Revisão cruzada (30/11 e 01/12), Apêndice C, referências, apêndices e PDF | Concluído: [revisão cruzada](docs/09-revisao/revisao-cruzada-parte3.md) registrada e PDF de entrega, versão 1.0 (03/12) |
 | Parte III     | 03/12 | Entrega do PDF impresso; apresentação em 03 e 04/12                            | A fazer   |
 | Protótipo     | a confirmar | Implementação em Spring Boot e roteiro de demonstração                   | Implementado (UC-01 a UC-10); [roteiro](docs/17-prototipo/README.md) |
 

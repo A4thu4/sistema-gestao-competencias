@@ -2,23 +2,23 @@
 
 ### Apêndice A — Registros de reuniões e comunicações da equipe
 
-Autor: Arthur Mamedes Borges · Revisor: Gabriel Araújo Caetano · Issue: #65 · Referências: ANTHROPIC (2026), Apêndice B, Seção B.15
+Autor: Arthur Mamedes Borges · Revisor: Gabriel Araújo Caetano · Issue: #65 · Referências: ANTHROPIC (2026), Apêndice B, Seções B.15 e B.17
 
-O enunciado usa estes registros na avaliação individual (interação com a equipe) e no registro de riscos (descumprimento de compromisso). A Tabela A.1 lista só comunicações com evidência verificável: pull requests, issues, comentários e milestones do repositório no GitHub. As conversas do grupo da equipe e da turma ainda precisam ser trazidas para cá, com captura em `docs/anexos/comunicacoes/` e sem telefones nem outros dados pessoais.
+O enunciado usa estes registros na avaliação individual (interação com a equipe) e no registro de riscos (descumprimento de compromisso). A Tabela A.1 lista as reuniões e as comunicações com evidência verificável: o enunciado da Parte III e os pull requests, issues, comentários e milestones do repositório no GitHub. As conversas por mensagem do grupo da equipe não foram anexadas, para não expor telefones e outros dados pessoais.
 
 **Tabela A.1 — Reuniões e comunicações da Parte III**
 
 | Data | Canal | Participantes | Assunto | Decisões e encaminhamentos | Evidência |
 |------------|-----------------|------------------------|-----------------------------|------------------------------------|-----------------|
-| 16/11/2026 | Aula | Equipe e docente | Kickoff da Parte III | _PENDENTE: participantes e decisões do kickoff, com evidência_ | _PENDENTE_ |
+| 16/11/2026 | Aula | Equipe e docente | Kickoff da Parte III | Apresentação do enunciado: documento único de arquitetura e desenho detalhado em PDF, entregue também impresso em 03/12; apresentação em 03 e 04/12; regras de autoria e revisão, uso de IA e registros da equipe | [Enunciado da Parte III](https://github.com/A4thu4/sistema-gestao-competencias/blob/main/docs/15-documento-arquitetura/enunciado-parte-iii.md) |
 | 17/11/2026 | GitHub, PR #66 | Arthur Mamedes Borges | Estrutura inicial do Marco 5 (documento de arquitetura, projeto do banco e protótipo) | Estrutura integrada à `main` em 19/11 | [PR #66](https://github.com/A4thu4/sistema-gestao-competencias/pull/66) |
 | 19/11/2026 | GitHub, PR #75, issues e milestones | Arthur Mamedes Borges | Alinhamento ao enunciado da Parte III e divisão de autoria e revisão | Itens IT-01 a IT-36 com autor e revisor; issues #50 a #65 atualizadas e #67 a #74 criadas; milestones 5.1 (23/11), 5.2 (29/11) e 5.3 (02/12) | [PR #75](https://github.com/A4thu4/sistema-gestao-competencias/pull/75) |
 | 23/11/2026 | GitHub, PR #76 | Gabriel Araújo Caetano | Protótipo em código com os casos de uso UC-01 a UC-10 | Protótipo aberto para revisão da equipe, um pacote por responsável | [PR #76](https://github.com/A4thu4/sistema-gestao-competencias/pull/76) |
-| 25/11/2026 | Grupo da turma | _PENDENTE: participantes_ | Pedido para mostrar o sistema à docente | Revisão e melhorias do protótipo antes da demonstração | [Comentário na issue #63](https://github.com/A4thu4/sistema-gestao-competencias/issues/63#issuecomment-7169980775); _PENDENTE: captura da mensagem do grupo_ |
+| 25/11/2026 | Grupo da turma | Turma e docente | Pedido para mostrar o sistema à docente | Revisão e melhorias do protótipo antes da demonstração | [Comentário na issue #63](https://github.com/A4thu4/sistema-gestao-competencias/issues/63#issuecomment-7169980775) |
 | 25/11/2026 | GitHub, issue #63 | Gabriel Araújo Caetano | Revisão do protótipo, roteiro de demonstração e uso de IA | Cada responsável revisa no PR #76 o pacote da sua issue (#55 a #60) e registra o nome no README do protótipo | [Comentário na issue #63](https://github.com/A4thu4/sistema-gestao-competencias/issues/63#issuecomment-7169980775) |
 | 30/11/2026 | GitHub, pull request da branch `docs/parte-3-redacao` | Gabriel Araújo Caetano | Rascunho completo dos 36 itens para a revisão cruzada | Cada autor revisa e ajusta o próprio item; cada revisor registra a revisão até 02/12 | [PR #77](https://github.com/A4thu4/sistema-gestao-competencias/pull/77) |
-| 02/12/2026 | GitHub, branch `entrega/parte-3-completa` | Arthur Mamedes Borges | Consolidação das branches da Parte III e roteiro da revisão cruzada | Trabalho das branches `feat/prototipo-completo`, `docs/parte-3-realinhamento` e `docs/parte-3-redacao` em uma branch de entrega, com commits por item e responsável; revisão de cada item registrada em `docs/09-revisao/revisao-cruzada-parte3.md` | [Revisão cruzada da Parte III](https://github.com/A4thu4/sistema-gestao-competencias/blob/entrega/parte-3-completa/docs/09-revisao/revisao-cruzada-parte3.md) |
-| _PENDENTE_ | _Grupo da equipe (Discord ou WhatsApp)_ | _..._ | _Combinados de prazos e divisão do trabalho da Parte III_ | _..._ | _PENDENTE: capturas_ |
+| 02/12/2026 | GitHub, branch `entrega/parte-3-completa` | Arthur Mamedes Borges | Consolidação das branches da Parte III e roteiro da revisão cruzada | Trabalho das branches `feat/prototipo-completo`, `docs/parte-3-realinhamento` e `docs/parte-3-redacao` em uma branch de entrega, com commits por item e responsável; revisão de cada item registrada em `docs/09-revisao/revisao-cruzada-parte3.md` | [Revisão cruzada da Parte III](https://github.com/A4thu4/sistema-gestao-competencias/blob/main/docs/09-revisao/revisao-cruzada-parte3.md) |
+| 03/12/2026 | GitHub, PR #78 e #79, issues #50 a #74 | Arthur Mamedes Borges | Integração da entrega à `main` e fechamento dos cards da Parte III | Entrega integrada à `main`; PRs #75 a #77 fechados por terem sido incorporados no #78; issues #50 a #74 fechadas, com as pendências restantes registradas nos comentários | [PR #78](https://github.com/A4thu4/sistema-gestao-competencias/pull/78) |
 
 Fonte: elaborado pelos autores (2026), a partir do histórico do repositório no GitHub.
 
@@ -30,13 +30,13 @@ Fonte: elaborado pelos autores (2026), a partir do histórico do repositório no
 
 Fonte: elaborado pelos autores (2026).
 
-Em 30/11/2026, as issues dos milestones 5.1 (prazo 23/11) e 5.2 (prazo 29/11) continuavam abertas no GitHub. _PENDENTE: a equipe decide se algum atraso configura descumprimento de compromisso e, nesse caso, registra o fato e a comunicação feita na Tabela A.2._
+Em 30/11/2026, as issues dos milestones 5.1 (prazo 23/11) e 5.2 (prazo 29/11) continuavam abertas no GitHub, embora o conteúdo já estivesse no rascunho do PR #77. O trabalho foi integrado à `main` em 03/12 (PR #78), e a equipe não registrou descumprimento de compromisso.
 
 ### Apêndice B — Prompts submetidos a ferramentas de IA
 
-Autor: Arthur Mamedes Borges · Revisor: Gabriel Araújo Caetano · Issue: #65 · Referências: ANTHROPIC (2026), Apêndice B, Seção B.15
+Autor: Arthur Mamedes Borges · Revisor: Gabriel Araújo Caetano · Issue: #65 · Referências: ANTHROPIC (2026), Apêndice B, Seções B.15 e B.17
 
-Este apêndice traz o texto completo de cada prompt com mais de um parágrafo submetido a ferramentas de IA na Parte III, como pede o enunciado. As referências correspondentes estão na lista de [referências](06-referencias.md#uso-de-inteligência-artificial). A Tabela B.1 resume a ferramenta, a data e o item em que cada resultado foi usado; as Seções B.1 a B.16 trazem os textos. Os prompts B.1 a B.9 foram usados no protótipo em código e estão registrados em [uso-de-ia.md](../../17-prototipo/uso-de-ia.md); os prompts B.10 a B.15 foram usados na redação do rascunho deste documento. Endereços de máquinas internas foram omitidos; o restante está como foi enviado.
+Este apêndice traz o texto completo de cada prompt com mais de um parágrafo submetido a ferramentas de IA na Parte III, como pede o enunciado. As referências correspondentes estão na lista de [referências](06-referencias.md#uso-de-inteligência-artificial). A Tabela B.1 resume a ferramenta, a data e o item em que cada resultado foi usado; as Seções B.1 a B.17 trazem os textos. Os prompts B.1 a B.9 foram usados no protótipo em código e estão registrados em [uso-de-ia.md](../../17-prototipo/uso-de-ia.md); os prompts B.10 a B.15 foram usados na redação do rascunho deste documento; B.16 e B.17, na estrutura inicial e na versão de entrega. Endereços de máquinas internas foram omitidos; o restante está como foi enviado.
 
 **Tabela B.1 — Prompts submetidos a ferramentas de IA**
 
@@ -58,6 +58,7 @@ Este apêndice traz o texto completo de cada prompt com mais de um parágrafo su
 | B.14 | Frente D: dados, operações e contratos | Anthropic, Claude Code | 30/11/2026 | IT-28 a IT-33 |
 | B.15 | Frente E: capa, referências e apêndices | Anthropic, Claude Code | 30/11/2026 | IT-01, IT-34, IT-35 e IT-36 |
 | B.16 | Estrutura do Marco 5 e alinhamento ao enunciado | Anthropic, Claude Code | 16 e 19/11/2026 | Estrutura do documento (PR #66 e PR #75) |
+| B.17 | Consolidação da entrega e versão final | Anthropic, Claude Code | 02 e 03/12/2026 | Versões 0.4 e 1.0, Apêndice A e Seções B.16 e B.17 |
 
 Fonte: elaborado pelos autores (2026).
 
@@ -153,7 +154,15 @@ Texto completo: [B15-frente-e-capa-referencias-apendices.md](../ia/B15-frente-e-
 
 #### B.16 Estrutura do Marco 5 e alinhamento ao enunciado
 
-O commit de 16/11/2026 da estrutura inicial do Marco 5 tem a ferramenta como autora, e o PR #75 foi gerado com o Claude Code. _PENDENTE: Arthur Mamedes Borges traz o prompt completo dessas sessões, ou a equipe registra aqui que o texto não foi guardado, como já foi feito para a conversa principal de 23/11 (Seção B.1)._
+Texto completo: [B16-estrutura-marco-5-e-alinhamento.md](../ia/B16-estrutura-marco-5-e-alinhamento.md).
+
+<!-- incluir: ../ia/B16-estrutura-marco-5-e-alinhamento.md -->
+
+#### B.17 Consolidação da entrega e versão final
+
+Texto completo: [B17-consolidacao-e-versao-de-entrega.md](../ia/B17-consolidacao-e-versao-de-entrega.md).
+
+<!-- incluir: ../ia/B17-consolidacao-e-versao-de-entrega.md -->
 
 ### Apêndice C — Rastreabilidade entre requisitos, casos de uso, arquitetura e código
 
