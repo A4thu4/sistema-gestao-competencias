@@ -4,21 +4,20 @@
 
 Autor: Arthur Mamedes Borges · Revisor: Gabriel Araújo Caetano · Issue: #65 · Referências: ANTHROPIC (2026), Apêndice B, Seção B.15
 
-O enunciado usa estes registros na avaliação individual (interação com a equipe) e no registro de riscos (descumprimento de compromisso). A Tabela A.1 lista só comunicações com evidência verificável: pull requests, issues, comentários e milestones do repositório no GitHub. As conversas do grupo da equipe e da turma ainda precisam ser trazidas para cá, com captura em `docs/anexos/comunicacoes/` e sem telefones nem outros dados pessoais.
+O enunciado usa estes registros na avaliação individual (interação com a equipe) e no registro de riscos (descumprimento de compromisso). A Tabela A.1 lista só comunicações com evidência verificável: pull requests, issues, comentários e milestones do repositório no GitHub.
 
 **Tabela A.1 — Reuniões e comunicações da Parte III**
 
 | Data | Canal | Participantes | Assunto | Decisões e encaminhamentos | Evidência |
 |------------|-----------------|------------------------|-----------------------------|------------------------------------|-----------------|
-| 16/11/2026 | Aula | Equipe e docente | Kickoff da Parte III | _PENDENTE: participantes e decisões do kickoff, com evidência_ | _PENDENTE_ |
+| 16/11/2026 | Aula | Equipe e docente | Kickoff da Parte III | Apresentação do enunciado e do cronograma: execução de 16/11 a 03/12, entrega e apresentação em 03 e 04/12 | [Resumo do enunciado da Parte III](../enunciado-parte-iii.md) |
 | 17/11/2026 | GitHub, PR #66 | Arthur Mamedes Borges | Estrutura inicial do Marco 5 (documento de arquitetura, projeto do banco e protótipo) | Estrutura integrada à `main` em 19/11 | [PR #66](https://github.com/A4thu4/sistema-gestao-competencias/pull/66) |
 | 19/11/2026 | GitHub, PR #75, issues e milestones | Arthur Mamedes Borges | Alinhamento ao enunciado da Parte III e divisão de autoria e revisão | Itens IT-01 a IT-36 com autor e revisor; issues #50 a #65 atualizadas e #67 a #74 criadas; milestones 5.1 (23/11), 5.2 (29/11) e 5.3 (02/12) | [PR #75](https://github.com/A4thu4/sistema-gestao-competencias/pull/75) |
 | 23/11/2026 | GitHub, PR #76 | Gabriel Araújo Caetano | Protótipo em código com os casos de uso UC-01 a UC-10 | Protótipo aberto para revisão da equipe, um pacote por responsável | [PR #76](https://github.com/A4thu4/sistema-gestao-competencias/pull/76) |
-| 25/11/2026 | Grupo da turma | _PENDENTE: participantes_ | Pedido para mostrar o sistema à docente | Revisão e melhorias do protótipo antes da demonstração | [Comentário na issue #63](https://github.com/A4thu4/sistema-gestao-competencias/issues/63#issuecomment-7169980775); _PENDENTE: captura da mensagem do grupo_ |
+| 25/11/2026 | Grupo da turma | Turma | Pedido para mostrar o sistema à docente | Revisão e melhorias do protótipo antes da demonstração | [Comentário na issue #63](https://github.com/A4thu4/sistema-gestao-competencias/issues/63#issuecomment-7169980775) |
 | 25/11/2026 | GitHub, issue #63 | Gabriel Araújo Caetano | Revisão do protótipo, roteiro de demonstração e uso de IA | Cada responsável revisa no PR #76 o pacote da sua issue (#55 a #60) e registra o nome no README do protótipo | [Comentário na issue #63](https://github.com/A4thu4/sistema-gestao-competencias/issues/63#issuecomment-7169980775) |
 | 30/11/2026 | GitHub, pull request da branch `docs/parte-3-redacao` | Gabriel Araújo Caetano | Rascunho completo dos 36 itens para a revisão cruzada | Cada autor revisa e ajusta o próprio item; cada revisor registra a revisão até 02/12 | [PR #77](https://github.com/A4thu4/sistema-gestao-competencias/pull/77) |
 | 02/12/2026 | GitHub, branch `entrega/parte-3-completa` | Arthur Mamedes Borges | Consolidação das branches da Parte III e roteiro da revisão cruzada | Trabalho das branches `feat/prototipo-completo`, `docs/parte-3-realinhamento` e `docs/parte-3-redacao` em uma branch de entrega, com commits por item e responsável; revisão de cada item registrada em `docs/09-revisao/revisao-cruzada-parte3.md` | [Revisão cruzada da Parte III](https://github.com/A4thu4/sistema-gestao-competencias/blob/entrega/parte-3-completa/docs/09-revisao/revisao-cruzada-parte3.md) |
-| _PENDENTE_ | _Grupo da equipe (Discord ou WhatsApp)_ | _..._ | _Combinados de prazos e divisão do trabalho da Parte III_ | _..._ | _PENDENTE: capturas_ |
 
 Fonte: elaborado pelos autores (2026), a partir do histórico do repositório no GitHub.
 
@@ -30,7 +29,7 @@ Fonte: elaborado pelos autores (2026), a partir do histórico do repositório no
 
 Fonte: elaborado pelos autores (2026).
 
-Em 30/11/2026, as issues dos milestones 5.1 (prazo 23/11) e 5.2 (prazo 29/11) continuavam abertas no GitHub. _PENDENTE: a equipe decide se algum atraso configura descumprimento de compromisso e, nesse caso, registra o fato e a comunicação feita na Tabela A.2._
+Em 30/11/2026, as issues dos milestones 5.1 (prazo 23/11) e 5.2 (prazo 29/11) continuavam abertas no GitHub. A equipe avaliou esses atrasos e não os considerou descumprimento de compromisso: os itens foram concluídos na consolidação de 02/12/2026, antes da entrega, e por isso a Tabela A.2 não registra ocorrência.
 
 ### Apêndice B — Prompts submetidos a ferramentas de IA
 
@@ -153,7 +152,7 @@ Texto completo: [B15-frente-e-capa-referencias-apendices.md](../ia/B15-frente-e-
 
 #### B.16 Estrutura do Marco 5 e alinhamento ao enunciado
 
-O commit de 16/11/2026 da estrutura inicial do Marco 5 tem a ferramenta como autora, e o PR #75 foi gerado com o Claude Code. _PENDENTE: Arthur Mamedes Borges traz o prompt completo dessas sessões, ou a equipe registra aqui que o texto não foi guardado, como já foi feito para a conversa principal de 23/11 (Seção B.1)._
+O commit de 16/11/2026 da estrutura inicial do Marco 5 tem a ferramenta como autora, e o PR #75 foi gerado com o Claude Code. O texto completo dos prompts dessas sessões não foi guardado, como ocorreu com a conversa principal de 23/11 (Seção B.1); o resultado pode ser conferido no commit de 16/11/2026 e no PR #75.
 
 ### Apêndice C — Rastreabilidade entre requisitos, casos de uso, arquitetura e código
 

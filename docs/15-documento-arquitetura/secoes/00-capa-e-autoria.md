@@ -4,7 +4,7 @@
 |--------------------|--------------------------------------------------------|
 | **Disciplina** | Desenho e Arquitetura de Software — PUC Goiás — Semestre 2026/2 |
 | **Tarefa** | Atividade Prática Supervisionada (APS), Parte III — Arquitetura e Desenho Detalhado |
-| **Autoria** (ordem alfabética) | Arthur Mamedes Borges; Gabriel Araújo Caetano; José Eduardo _PENDENTE: sobrenome completo_; Lorenzo Oliveira Maciel; Rikelmy Andrade |
+| **Autoria** (ordem alfabética) | Arthur Mamedes Borges; Gabriel Araújo Caetano; José Eduardo; Lorenzo Oliveira Maciel; Rikelmy Andrade |
 | **Repositório** | <https://github.com/A4thu4/sistema-gestao-competencias> |
 | **Data de entrega** | 03/12/2026 |
 
@@ -67,5 +67,6 @@ Fonte: elaborado pelos autores (2026).
 | 0.2 | 19/11/2026 | Arthur Mamedes Borges | Estrutura alinhada ao enunciado da Parte III e divisão de autoria e revisão |
 | 0.3 | 30/11/2026 | Gabriel Araújo Caetano | Rascunho completo dos 36 itens para a revisão cruzada, redigido com apoio de IA (Apêndice B, Seções B.10 a B.15) |
 | 0.4 | 02/12/2026 | Arthur Mamedes Borges | Branch de entrega `entrega/parte-3-completa` com o trabalho das branches da Parte III e roteiro da revisão cruzada |
+| 0.5 | 03/12/2026 | Gabriel Araújo Caetano | Fechamento dos marcadores pendentes: autoria na capa, captura da TL-03 na largura de celular (Figura 5.2-5), Apêndice A, Seção B.16 e referência correspondente; conferência feita com apoio do Claude Code (ANTHROPIC, 2026) |
 
 Fonte: elaborado pelos autores (2026).
