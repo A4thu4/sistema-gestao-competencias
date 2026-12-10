@@ -68,5 +68,6 @@ Fonte: elaborado pelos autores (2026).
 | 0.3 | 30/11/2026 | Gabriel Araújo Caetano | Rascunho completo dos 36 itens para a revisão cruzada, redigido com apoio de IA (Apêndice B, Seções B.10 a B.15) |
 | 0.4 | 02/12/2026 | Arthur Mamedes Borges | Branch de entrega `entrega/parte-3-completa` com o trabalho das branches da Parte III e roteiro da revisão cruzada |
 | 1.0 | 03/12/2026 | Arthur Mamedes Borges | Versão de entrega: marcadores de pendência resolvidos, Apêndice A completado e prompts da Seção B.16 e da Seção B.17 incluídos |
+| 1.1 | 10/12/2026 | Arthur Mamedes Borges | Captura da TL-03 na largura de celular (Figura 5.2-5), que fecha `P-13`; figuras seguintes da seção 5.2.2 renumeradas |
 
 Fonte: elaborado pelos autores (2026).

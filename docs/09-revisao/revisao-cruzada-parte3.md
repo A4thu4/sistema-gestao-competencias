@@ -95,6 +95,6 @@ Resolvidas na versão 1.0 do documento (03/12/2026):
 | Kickoff de 16/11 no Apêndice A | Registrado com o conteúdo do enunciado apresentado na aula |
 | Participantes do grupo da turma e capturas do grupo da equipe | Participantes registrados como turma e docente; capturas do grupo da equipe não anexadas, para não expor dados pessoais |
 | Decisão sobre a Tabela A.2 | Nenhum descumprimento registrado; o trabalho dos milestones 5.1 e 5.2 foi integrado em 03/12 (PR #78) |
-| Captura da TL-03 na largura de celular (`P-13`) | Capturas mantidas na largura de computador; a adaptação ao celular pode ser conferida no protótipo |
+| Captura da TL-03 na largura de celular (`P-13`) | Incluída na versão 1.1 como Figura 5.2-5 (`TL-03-responder-avaliacao-celular.png`) |
 | Prompt das sessões de 16 e 19/11 | Transcrito na Seção B.16; sessão de 02 e 03/12 na Seção B.17 |
 | Registro da revisão de cada item | Tabela R.2 preenchida |
