@@ -50,4 +50,6 @@ ANTHROPIC. **Claude Code**. Ferramenta de programação com IA, modelo Claude Op
 
 ANTHROPIC. **Claude Code**. Ferramenta de programação com IA, modelo Claude Opus 5.5. Disponível em: <https://claude.com/claude-code>. Acesso em: 30 nov. 2026. Questão: Apêndice B, Seções B.10 a B.15.
 
-ANTHROPIC. **Claude Code**. Ferramenta de programação com IA. Disponível em: <https://claude.com/claude-code>. Acesso em: 16 e 19 nov. 2026. Questão: Apêndice B, Seção B.16. O texto completo dos prompts não foi guardado (Apêndice B, Seção B.16).
+ANTHROPIC. **Claude Code**. Ferramenta de programação com IA. Disponível em: <https://claude.com/claude-code>. Acesso em: 16 e 19 nov. 2026. Questão: Apêndice B, Seção B.16.
+
+ANTHROPIC. **Claude Code**. Ferramenta de programação com IA, modelo Claude Opus 5.5. Disponível em: <https://claude.com/claude-code>. Acesso em: 2 e 3 dez. 2026. Questão: Apêndice B, Seção B.17.
